@@ -5,6 +5,7 @@ from typing import Any, Dict
 
 from app.parsers.md_parser import parse_markdown
 from app.parsers.docx_parser import parse_docx
+from app.core.local_recorder import save_json_record
 
 
 def parse_material(file_path: str) -> Dict[str, Any]:
@@ -12,13 +13,19 @@ def parse_material(file_path: str) -> Dict[str, Any]:
     suffix = path.suffix.lower()
 
     if suffix == ".md":
-        return parse_markdown(file_path)
+        document_ir = parse_markdown(file_path)
+        save_json_record("document_ir", document_ir, file_path)
+        return document_ir
 
     if suffix == ".docx":
-        return parse_docx(file_path)
+        document_ir = parse_docx(file_path)
+        save_json_record("document_ir", document_ir, file_path)
+        return document_ir
 
     if suffix == ".txt":
-        return parse_txt(file_path)
+        document_ir = parse_txt(file_path)
+        save_json_record("document_ir", document_ir, file_path)
+        return document_ir
 
     raise ValueError(f"暂不支持的文件类型：{suffix}")
 

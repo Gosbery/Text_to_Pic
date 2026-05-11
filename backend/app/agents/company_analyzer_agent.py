@@ -3,10 +3,10 @@ import os
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from openai import OpenAI
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
-from backend.app.schemas.company_schema import CompanyAnalysis
+from app.core.local_recorder import save_json_record
+from app.schemas.company_schema import CompanyAnalysis
 
 class CompanyAnalyzerAgent:
     """
@@ -46,7 +46,7 @@ class CompanyAnalyzerAgent:
                 "缺少 LLM API Key，请设置环境变量 LLM_API_KEY 或 DASHSCOPE_API_KEY"
             )
         
-        self.llm = OpenAI(
+        self.llm = ChatOpenAI(
             model=self.model,
             api_key = self.api_key,
             base_url=self.base_url,
@@ -199,4 +199,6 @@ class CompanyAnalyzerAgent:
             
         ]
 
-        return self.structured_llm.invoke(messages)
+        analysis = self.structured_llm.invoke(messages)
+        save_json_record("company_analysis", analysis, document_ir.get("title"))
+        return analysis
