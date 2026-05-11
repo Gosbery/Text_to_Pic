@@ -4,7 +4,8 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from openai import OpenAI
-
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import SystemMessage, HumanMessage
 from backend.app.schemas.company_schema import CompanyAnalysis
 
 class CompanyAnalyzerAgent:
@@ -45,12 +46,16 @@ class CompanyAnalyzerAgent:
                 "缺少 LLM API Key，请设置环境变量 LLM_API_KEY 或 DASHSCOPE_API_KEY"
             )
         
-        self.client = OpenAI(
+        self.llm = OpenAI(
+            model=self.model,
             api_key = self.api_key,
             base_url=self.base_url,
+             temperature=0.2,
             )
         
-        # 获取
+        self.structured_llm = self.llm.with_structured_output(CompanyAnalysis)
+
+        # 获取system prompt
         if prompt_path is None:
             prompt_path = str(
                 Path(__file__).resolve().parent.parent
@@ -176,11 +181,22 @@ class CompanyAnalyzerAgent:
         Returns:
             CompanyAnalysis
         """
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=self._build_messages(document_ir, user_requirement),
-            temperature=0.2,
-        )
+        compact_doc = self._compact_document_ir(document_ir)
 
-        content = response.choices[0].message.content
-        return CompanyAnalysis.model_validate(json.loads(content))
+        input_payload = {
+            "user_requirement": user_requirement,
+            "document_ir": compact_doc,
+        }
+
+        messages = [
+            SystemMessage(content=self.system_prompt),
+            HumanMessage(
+                content=(
+                    "请根据下面的文档信息分析公司行业、公司类型和适合 PPT 展示的重点。\n\n"
+                    f"{json.dumps(input_payload, ensure_ascii=False, indent=2)}"
+                )
+            ),
+            
+        ]
+
+        return self.structured_llm.invoke(messages)
