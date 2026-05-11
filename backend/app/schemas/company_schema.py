@@ -1,4 +1,4 @@
-from typing import List,Optional
+from typing import List, Optional
 from pydantic import BaseModel, Field
 
 class CompanyAnalysis(BaseModel):
@@ -20,9 +20,9 @@ class CompanyAnalysis(BaseModel):
         description="公司类型，例如 it_service_provider、materials_manufacturer、platform_company、solution_provider、manufacturer、unknown"
     )
 
-    bussiness_model: Optional[str] = Field(
+    business_model: Optional[str] = Field(
         default=None,
-         description="商业模式，例如 ToB服务、产品销售、项目制交付、SaaS订阅、制造销售等"
+        description="商业模式，例如 ToB服务、产品销售、项目制交付、SaaS订阅、制造销售等"
     )
 
     core_businesses: List[str] = Field(

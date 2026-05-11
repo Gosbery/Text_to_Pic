@@ -1,11 +1,9 @@
 import json
 import os
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from openai import OpenAI
-from pydantic import  ValidationError
-from pyparsing import Optional
 
 from backend.app.schemas.company_schema import CompanyAnalysis
 
@@ -43,7 +41,7 @@ class CompanyAnalyzerAgent:
         )
 
         if not self.api_key:
-            raise ValidationError(
+            raise ValueError(
                 "缺少 LLM API Key，请设置环境变量 LLM_API_KEY 或 DASHSCOPE_API_KEY"
             )
         
@@ -55,7 +53,7 @@ class CompanyAnalyzerAgent:
         # 获取
         if prompt_path is None:
             prompt_path = str(
-                Path(__file__).resolve.parent.parent
+                Path(__file__).resolve().parent.parent
                 / "prompts"
                 / "company_analyzer_prompt.md"
             )
@@ -86,10 +84,18 @@ class CompanyAnalyzerAgent:
         document_ir: Dict[str, Any],
         user_requirement:Optional[str],
     )-> list[dict[str, str]]:
-         input_pyload = {
+         input_payload = {
               "user_requirement": user_requirement,
-             
+              "document_ir": self._compact_document_ir(document_ir),
          }
+
+         return [
+              {"role": "system", "content": self.system_prompt},
+              {
+                   "role": "user",
+                   "content": json.dumps(input_payload, ensure_ascii=False),
+              },
+         ]
 
     def _compact_document_ir(self, document_ir: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -103,42 +109,61 @@ class CompanyAnalyzerAgent:
         """
         compact = {
              "title": document_ir.get("title"),
-             "spirce_type": document_ir.get("source_type"),
+             "source_type": document_ir.get("source_type"),
              "summary":document_ir.get("summary"),
              "sections": [],
              "tables": [],
         }
 
-        sections = document_ir.get("sections",[])
+        sections = document_ir.get("sections") or []
 
         for section in sections[:20]:
              compact["sections"].append(
                   {
                     "heading": section.get("heading"),
                     "level": section.get("level"),
-                    "content": self._truncate(section.get("content", ""), 1200),
-                    "bullets": section.get("bullets", [])[:8],   
+                    "content": self._truncate(section.get("content") or "", 1200),
+                    "bullets": (section.get("bullets") or [])[:8],
                   }
              )
 
-        tables = document_ir.get("tables",[])
+        tables = document_ir.get("tables") or []
         
         for table in tables[:5]:
              compact["tables"].append(
                   {
                     "title": table.get("title"),
-                    "rows": table.get("rows", [])[:8], 
+                    "rows": (table.get("rows") or [])[:8],
                   }
              )
 
         return compact
+
+    def _truncate(self, text: str, max_len: int) -> str:
+        """截断文本到指定长度。
+
+        Args:
+            text: 需要截断的文本。
+            max_len: 最大保留字符数。
+
+        Returns:
+            截断后的文本；如果输入为空，则返回空字符串。
+        """
+        if not text:
+            return ""
+
+        text = str(text)
+        if len(text) <= max_len:
+            return text
+
+        return text[:max_len] + "..."
 
     def analyze(
             self,
             document_ir: Dict[str, Any],
             user_requirement: Optional[str] = None,
     )-> CompanyAnalysis:
-            """
+        """
         分析公司行业和业务类型。
 
         Args:
@@ -151,3 +176,11 @@ class CompanyAnalyzerAgent:
         Returns:
             CompanyAnalysis
         """
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=self._build_messages(document_ir, user_requirement),
+            temperature=0.2,
+        )
+
+        content = response.choices[0].message.content
+        return CompanyAnalysis.model_validate(json.loads(content))
