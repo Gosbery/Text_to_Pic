@@ -1,4 +1,5 @@
 import json
+import shutil
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
@@ -8,18 +9,35 @@ LOCAL_OUTPUT_DIR = Path(__file__).resolve().parents[2] / "local_outputs"
 
 
 def _safe_stem(value: str) -> str:
+    """生成可用于本地目录和文件名的安全名称。
+
+    Args:
+        value: 原始路径或名称。
+
+    Returns:
+        清理后的文件名主体，最长保留 80 个字符。
+    """
     stem = Path(value).stem
     safe = "".join(char if char.isalnum() or char in ("-", "_", ".") else "_" for char in stem)
     return safe[:80] or "record"
 
 
 def save_json_record(category: str, payload: Any, source_path: Optional[str] = None) -> Path:
-    """Save a JSON-serializable record to the local output directory."""
-    output_dir = LOCAL_OUTPUT_DIR / category
+    """把 JSON 可序列化结果保存到本地输出目录。
+
+    Args:
+        category: 输出类别目录名，例如 document_ir 或 company_analysis。
+        payload: 需要保存的对象，支持普通字典和 Pydantic 模型。
+        source_path: 原始上传文件路径，用于按文件名归档输出。
+
+    Returns:
+        实际写入的 JSON 文件路径。
+    """
+    source_stem = _safe_stem(source_path) if source_path else "records"
+    output_dir = LOCAL_OUTPUT_DIR / source_stem / category
     output_dir.mkdir(parents=True, exist_ok=True)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    source_stem = _safe_stem(source_path) if source_path else category
     output_path = output_dir / f"{source_stem}_{timestamp}.json"
 
     if hasattr(payload, "model_dump"):
@@ -31,4 +49,23 @@ def save_json_record(category: str, payload: Any, source_path: Optional[str] = N
         json.dumps(payload, ensure_ascii=False, indent=2, default=str),
         encoding="utf-8",
     )
+    return output_path
+
+
+def save_uploaded_file(source_path: str) -> Path:
+    """把上传源文件复制到本地输出归档目录。
+
+    Args:
+        source_path: 上传源文件路径。
+
+    Returns:
+        复制后的本地归档文件路径。
+    """
+    source = Path(source_path)
+    output_dir = LOCAL_OUTPUT_DIR / _safe_stem(source_path) / "uploads"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_path = output_dir / source.name
+    if source.resolve() != output_path.resolve():
+        shutil.copy2(source, output_path)
     return output_path

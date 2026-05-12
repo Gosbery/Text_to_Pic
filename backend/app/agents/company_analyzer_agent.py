@@ -88,18 +88,29 @@ class CompanyAnalyzerAgent:
         self,
         document_ir: Dict[str, Any],
         user_requirement:Optional[str],
-    )-> list[dict[str, str]]:
+    )-> list[Any]:
+         """构造发送给 LLM 的 LangChain 消息列表。
+
+         Args:
+             document_ir: 解析后的统一文档结构。
+             user_requirement: 用户对 PPT 或分析结果的原始需求。
+
+         Returns:
+             包含 SystemMessage 和 HumanMessage 的消息列表。
+         """
          input_payload = {
               "user_requirement": user_requirement,
               "document_ir": self._compact_document_ir(document_ir),
          }
 
          return [
-              {"role": "system", "content": self.system_prompt},
-              {
-                   "role": "user",
-                   "content": json.dumps(input_payload, ensure_ascii=False),
-              },
+              SystemMessage(content=self.system_prompt),
+              HumanMessage(
+                  content=(
+                      "请根据下面的用户需求和文档信息完成分析。\n\n"
+                      f"{json.dumps(input_payload, ensure_ascii=False, indent=2)}"
+                  )
+              ),
          ]
 
     def _compact_document_ir(self, document_ir: Dict[str, Any]) -> Dict[str, Any]:
@@ -181,23 +192,7 @@ class CompanyAnalyzerAgent:
         Returns:
             CompanyAnalysis
         """
-        compact_doc = self._compact_document_ir(document_ir)
-
-        input_payload = {
-            "user_requirement": user_requirement,
-            "document_ir": compact_doc,
-        }
-
-        messages = [
-            SystemMessage(content=self.system_prompt),
-            HumanMessage(
-                content=(
-                    "请根据下面的文档信息分析公司行业、公司类型和适合 PPT 展示的重点。\n\n"
-                    f"{json.dumps(input_payload, ensure_ascii=False, indent=2)}"
-                )
-            ),
-            
-        ]
+        messages = self._build_messages(document_ir, user_requirement)
 
         analysis = self.structured_llm.invoke(messages)
         save_json_record("company_analysis", analysis, document_ir.get("title"))
