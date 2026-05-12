@@ -195,5 +195,9 @@ class CompanyAnalyzerAgent:
         messages = self._build_messages(document_ir, user_requirement)
 
         analysis = self.structured_llm.invoke(messages)
-        save_json_record("company_analysis", analysis, document_ir.get("title"))
+        save_json_record(
+            "company_analysis",
+            analysis,
+            document_ir.get("source_path") or document_ir.get("title"),
+        )
         return analysis
