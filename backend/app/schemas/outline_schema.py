@@ -61,7 +61,15 @@ class OutlineSlide(BaseModel):
         "timeline",
         "roadmap",
         "summary",
-    ] = Field(description="当前页采用的页面版式")
+    ] = Field(
+        description=(
+            "当前页采用的页面版式：cover=封面，agenda=目录，section=章节分隔页，"
+            "title_content=标题加正文，two_column=左右双栏，three_cards=三卡片，"
+            "four_cards=四卡片，data_insight=数据洞察页，product_matrix=产品矩阵，"
+            "application_grid=应用场景网格，funding_allocation=资金用途分配，"
+            "risk_matrix=风险矩阵，timeline=时间线，roadmap=路线图，summary=总结页"
+        )
+    )
 
     variant: Optional[str] = Field(
         default=None,

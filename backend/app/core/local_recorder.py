@@ -33,8 +33,8 @@ def start_output_run(source_path: str) -> Path:
         本次执行对应的 run 目录路径。
     """
     source_stem = _safe_stem(source_path)
-    timestamp = datetime.now().strftime("run_%Y%m%d_%H%M%S_%f")
-    run_dir = LOCAL_OUTPUT_DIR / source_stem / timestamp
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    run_dir = LOCAL_OUTPUT_DIR / f"{source_stem}_{timestamp}"
     run_dir.mkdir(parents=True, exist_ok=True)
     _RUN_DIRS[source_stem] = run_dir
     return run_dir
