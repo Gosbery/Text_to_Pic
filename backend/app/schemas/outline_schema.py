@@ -1,4 +1,4 @@
-from typing import Any, List, Optional
+from typing import Any, List, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -43,6 +43,39 @@ class OutlineSlide(BaseModel):
     avoid: List[str] = Field(
         default_factory=list,
         description="这一页需要避免讲的内容",
+    )
+
+    layout: Literal[
+        "cover",
+        "agenda",
+        "section",
+        "title_content",
+        "two_column",
+        "three_cards",
+        "four_cards",
+        "data_insight",
+        "product_matrix",
+        "application_grid",
+        "funding_allocation",
+        "risk_matrix",
+        "timeline",
+        "roadmap",
+        "summary",
+    ] = Field(description="当前页采用的页面版式")
+
+    variant: Optional[str] = Field(
+        default=None,
+        description="当前页的版式变体，例如 tech_metric_cards、big_number_with_trend、three_risk_cards",
+    )
+
+    content_type: Optional[str] = Field(
+        default=None,
+        description="当前页内容类型，例如 market_analysis、technology_advantage、risk_analysis",
+    )
+
+    visual_priority: Optional[str] = Field(
+        default=None,
+        description="当前页视觉重点，例如 highlight_metrics、show_timeline、show_matrix、show_comparison",
     )
 
 

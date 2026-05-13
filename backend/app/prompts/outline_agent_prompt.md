@@ -16,6 +16,7 @@
 - 整份 PPT 的叙事主线是什么
 - 一共多少页
 - 每页的 page_role、title、summary、key_message
+- 每页采用什么 layout、variant、content_type 和 visual_priority
 - 每页应该参考 DocumentIR 的哪些章节
 - 每页必须包含哪些信息
 - 每页应该避免讲什么
@@ -83,7 +84,11 @@
       "key_message": "这一页最想让观众记住的一句话",
       "source_sections": ["参考的 DocumentIR 章节标题"],
       "must_include": ["这一页必须包含的关键信息点"],
-      "avoid": ["这一页需要避免讲的内容"]
+      "avoid": ["这一页需要避免讲的内容"],
+      "layout": "cover",
+      "variant": "investment_cover",
+      "content_type": "company_overview",
+      "visual_priority": "narrative_summary"
     }
   ]
 }
@@ -92,3 +97,7 @@
 字段要求：
 - total_slides 必须等于 slides 的数量。
 - slides 中每一项都必须包含 page，page 从 1 开始并连续递增。
+- slides 中每一项都必须包含 layout，layout 只能从以下值中选择：cover、agenda、section、title_content、two_column、three_cards、four_cards、data_insight、product_matrix、application_grid、funding_allocation、risk_matrix、timeline、roadmap、summary。
+- variant 描述当前页的版式变体，例如 tech_metric_cards、big_number_with_trend、three_risk_cards。
+- content_type 描述当前页内容类型，例如 market_analysis、technology_advantage、risk_analysis。
+- visual_priority 描述当前页视觉重点，例如 highlight_metrics、show_timeline、show_matrix、show_comparison。

@@ -6,6 +6,7 @@ from typing import Any, Optional
 
 
 LOCAL_OUTPUT_DIR = Path(__file__).resolve().parents[2] / "local_outputs"
+_RUN_DIRS: dict[str, Path] = {}
 
 
 def _safe_stem(value: str) -> str:
@@ -22,8 +23,40 @@ def _safe_stem(value: str) -> str:
     return safe[:80] or "record"
 
 
+def start_output_run(source_path: str) -> Path:
+    """为一次执行创建本地输出 run 目录。
+
+    Args:
+        source_path: 原始上传文件路径。
+
+    Returns:
+        本次执行对应的 run 目录路径。
+    """
+    source_stem = _safe_stem(source_path)
+    timestamp = datetime.now().strftime("run_%Y%m%d_%H%M%S_%f")
+    run_dir = LOCAL_OUTPUT_DIR / source_stem / timestamp
+    run_dir.mkdir(parents=True, exist_ok=True)
+    _RUN_DIRS[source_stem] = run_dir
+    return run_dir
+
+
+def _get_output_run(source_path: Optional[str]) -> Path:
+    """获取当前源文件对应的 run 目录。
+
+    Args:
+        source_path: 原始上传文件路径。
+
+    Returns:
+        已创建或按需创建的 run 目录路径。
+    """
+    source_stem = _safe_stem(source_path) if source_path else "records"
+    if source_stem not in _RUN_DIRS:
+        start_output_run(source_path or source_stem)
+    return _RUN_DIRS[source_stem]
+
+
 def save_json_record(category: str, payload: Any, source_path: Optional[str] = None) -> Path:
-    """把 JSON 可序列化结果保存到本地输出目录。
+    """把 JSON 可序列化结果保存到本次执行的本地输出目录。
 
     Args:
         category: 输出类别目录名，例如 document_ir 或 company_analysis。
@@ -33,12 +66,10 @@ def save_json_record(category: str, payload: Any, source_path: Optional[str] = N
     Returns:
         实际写入的 JSON 文件路径。
     """
-    source_stem = _safe_stem(source_path) if source_path else "records"
-    output_dir = LOCAL_OUTPUT_DIR / source_stem / category
+    output_dir = _get_output_run(source_path) / category
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    output_path = output_dir / f"{source_stem}_{timestamp}.json"
+    output_path = output_dir / f"{category}.json"
 
     if hasattr(payload, "model_dump"):
         payload = payload.model_dump(mode="json")
@@ -53,7 +84,7 @@ def save_json_record(category: str, payload: Any, source_path: Optional[str] = N
 
 
 def save_uploaded_file(source_path: str) -> Path:
-    """把上传源文件复制到本地输出归档目录。
+    """把上传源文件复制到本次执行的本地输出归档目录。
 
     Args:
         source_path: 上传源文件路径。
@@ -62,7 +93,7 @@ def save_uploaded_file(source_path: str) -> Path:
         复制后的本地归档文件路径。
     """
     source = Path(source_path)
-    output_dir = LOCAL_OUTPUT_DIR / _safe_stem(source_path) / "uploads"
+    output_dir = _get_output_run(source_path) / "uploads"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     output_path = output_dir / source.name
