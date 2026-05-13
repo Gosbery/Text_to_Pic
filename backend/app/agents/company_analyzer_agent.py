@@ -107,7 +107,7 @@ class CompanyAnalyzerAgent:
               SystemMessage(content=self.system_prompt),
               HumanMessage(
                   content=(
-                      "请根据下面的用户需求和文档信息完成分析。\n\n"
+                      "请根据下面的用户需求和文档信息完成分析，并以 json 格式返回。\n\n"
                       f"{json.dumps(input_payload, ensure_ascii=False, indent=2)}"
                   )
               ),

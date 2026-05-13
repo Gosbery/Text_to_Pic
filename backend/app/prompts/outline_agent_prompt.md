@@ -40,7 +40,7 @@
    如果资料较少，控制在 8-10 页。
    如果资料较丰富，可以生成 15-20 页。
 
-6. 输出必须是结构化结果，不要输出 Markdown，不要输出解释性废话。
+6. 输出必须是结构化 json 结果，不要输出 Markdown，不要输出解释性废话。
 
 常见 page_role 可选：
 
@@ -63,4 +63,32 @@
 - financing_plan：融资计划
 - summary：总结
 
-请根据输入内容生成 PPTOutline。
+请根据输入内容生成 Outline。
+
+输出 json 必须严格包含以下字段：
+
+```json
+{
+  "ppt_title": "整份 PPT 标题",
+  "ppt_type": "PPT 类型",
+  "target_audience": "目标受众",
+  "narrative": "整份 PPT 的叙事主线",
+  "total_slides": 10,
+  "slides": [
+    {
+      "page": 1,
+      "page_role": "cover",
+      "title": "页面标题",
+      "summary": "页面摘要",
+      "key_message": "这一页最想让观众记住的一句话",
+      "source_sections": ["参考的 DocumentIR 章节标题"],
+      "must_include": ["这一页必须包含的关键信息点"],
+      "avoid": ["这一页需要避免讲的内容"]
+    }
+  ]
+}
+```
+
+字段要求：
+- total_slides 必须等于 slides 的数量。
+- slides 中每一项都必须包含 page，page 从 1 开始并连续递增。

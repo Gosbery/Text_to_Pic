@@ -38,6 +38,7 @@ class OutlineAgent:
         self.api_key = (
             api_key
             or os.getenv("LLM_API_KEY")
+            or os.getenv("DASHSCOPE_API_KEY")
         )
         
         self.base_url = base_url or os.getenv(
@@ -117,7 +118,7 @@ class OutlineAgent:
 
 
         self._validate_outline(outline)
-        
+
         save_json_record(
             "ppt_outline",
             outline,
@@ -149,12 +150,81 @@ class OutlineAgent:
             SystemMessage(content=self.system_prompt),
             HumanMessage(
                 content=(
-                    "请根据下面的用户需求、DocumentIR 和 CompanyAnalysis 生成 PPTOutline。\n\n"
+                    "请根据下面的用户需求、DocumentIR 和 CompanyAnalysis 生成 PPT大纲，并以 json 格式返回。\n\n"
                     f"{json.dumps(input_payload, ensure_ascii=False, indent=2)}"
                 )
             ),
         ]
+    def _dump_company_analysis(
+        self,
+        company_analysis: Union[CompanyAnalysis, Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        """
+        把 CompanyAnalysis 统一转成 dict。
+
+        支持：
+            - CompanyAnalysis Pydantic 对象
+            - 普通 dict
+        """
+
+        if isinstance(company_analysis, CompanyAnalysis):
+            return company_analysis.model_dump()
+
+        if isinstance(company_analysis, dict):
+            return company_analysis
+
+        if hasattr(company_analysis, "model_dump"):
+            return company_analysis.model_dump()
+
+        raise TypeError(
+            f"company_analysis 类型不支持：{type(company_analysis)}"
+        )
     
+    def _compact_document_ir(self, document_ir: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        压缩 DocumentIR，避免文档过长。
+
+        OutlineAgent 比 CompanyAnalyzerAgent 更依赖文档结构，
+        所以这里保留更多章节，并且优先保留重要章节。
+        """
+
+        compact = {
+            "title": document_ir.get("title"),
+            "source_type": document_ir.get("source_type"),
+            "summary": document_ir.get("summary"),
+            "sections": [],
+            "tables": [],
+        }
+
+        sections = document_ir.get("sections") or []
+        selected_sections = self._select_important_sections(
+            sections=sections,
+            max_count=30,
+        )
+
+        for section in selected_sections:
+            compact["sections"].append(
+                {
+                    "heading": section.get("heading"),
+                    "level": section.get("level"),
+                    "content": self._truncate(section.get("content") or "", 1200),
+                    "bullets": (section.get("bullets") or [])[:10],
+                }
+            )
+
+        tables = document_ir.get("tables") or []
+
+        for table in tables[:8]:
+            compact["tables"].append(
+                {
+                    "title": table.get("title"),
+                    "rows": (table.get("rows") or [])[:10],
+                }
+            )
+
+        return compact
+
+
     def _validate_outline(self, outline: Outline) -> None:
         """
         对 PPTOutline 做基础校验。
@@ -193,4 +263,71 @@ class OutlineAgent:
 
             if not slide.summary.strip():
                 raise ValueError(f"第 {slide.page} 页 summary 不能为空")
+            
+    def _select_important_sections(
+        self,
+        sections: list[Dict[str, Any]],
+        max_count: int = 30,
+    ) -> list[Dict[str, Any]]:
+        """
+        优先选择对 PPT 大纲有帮助的章节。
+
+        不直接使用 sections[:30]，避免真正重要的业务章节被前面的目录、说明、声明挤掉。
+        """
+
+        important_keywords = [
+            "公司", "概览", "简介", "背景",
+            "行业", "市场", "趋势", "空间",
+            "痛点", "问题", "挑战", "需求",
+            "业务", "产品", "服务", "方案",
+            "技术", "优势", "壁垒", "创新", "工艺",
+            "应用", "场景", "客户", "案例",
+            "团队", "研发", "投入", "专利",
+            "产能", "量产", "规划", "路线图", "进展",
+            "融资", "资金", "用途",
+            "风险", "问题", "总结", "结论",
+            "投后", "月度", "管理", "跟踪",
+        ]
+
+        important_sections = []
+        normal_sections = []
+
+        for section in sections:
+            heading = str(section.get("heading") or "")
+
+            if any(keyword in heading for keyword in important_keywords):
+                important_sections.append(section)
+            else:
+                normal_sections.append(section)
+
+        selected = []
+
+        for section in important_sections:
+            if section not in selected:
+                selected.append(section)
+
+            if len(selected) >= max_count:
+                return selected
+
+        for section in normal_sections:
+            if section not in selected:
+                selected.append(section)
+
+            if len(selected) >= max_count:
+                return selected
+
+        return selected
+
+    def _truncate(self, text: str, max_len: int) -> str:
+        """截断文本到指定长度。"""
+        if not text:
+            return ""
+
+        text = str(text)
+
+        if len(text) <= max_len:
+            return text
+
+        return text[:max_len] + "..."
+
     

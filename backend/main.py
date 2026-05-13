@@ -1,8 +1,13 @@
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from app.agents.company_analyzer_agent import CompanyAnalyzerAgent
 from app.agents.outline_agent import OutlineAgent
 from app.parsers.material_parser import parse_material
+
+
+load_dotenv(Path(__file__).resolve().parent / ".env", encoding="utf-8-sig")
 
 
 def main():
