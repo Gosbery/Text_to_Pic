@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from app.agents.company_analyzer_agent import CompanyAnalyzerAgent
+from app.agents.outline_agent import OutlineAgent
 from app.parsers.material_parser import parse_material
 
 
@@ -9,15 +10,22 @@ def main():
     file_path = Path(__file__).resolve().parent.parent / "uploads" / "投后报告_93_MONTHLY_v29_d9819ba7.docx"
     document_ir = parse_material(str(file_path))
 
-    # 2. 再把解析后的 DocumentIR 交给 Agent
-    agent = CompanyAnalyzerAgent()
+    company_agent = CompanyAnalyzerAgent()
+    outline_agent = OutlineAgent()
 
-    result = agent.analyze(
+    company_analysis = company_agent.analyze(
         document_ir=document_ir,
-        user_requirement="根据这个 Word 文档生成一份企业介绍 PPT",
+        user_requirement="根据这个投后管理报告生成一份 10 页 PPT",
     )
 
-    print(result.model_dump_json(indent=2))
+    ppt_outline = outline_agent.generate_outline(
+        document_ir=document_ir,
+        company_analysis=company_analysis,
+        user_requirement="根据这个投后管理报告生成一份 10 页 PPT",
+        target_slide_count=10,
+    )
+
+    print(ppt_outline.model_dump_json(indent=2))
 
 
 if __name__ == "__main__":
