@@ -137,8 +137,6 @@ class SlideSpecAgent:
         document_ir: Dict[str, Any],
         ppt_outline: Union[Dict[str, Any], Any],
         company_analysis: Optional[Union[CompanyAnalysis,Dict[str,Any]]],
-        document_analysis: Optional[Union[Dict[str,Any],Any]],
-        design_spec: Optional[Union[Dict[str,Any], Any]],
         user_requirement: Optional[str],
     ) -> list[Any]:
         """构建生成 DeckSpec 所需的模型消息。
@@ -160,8 +158,6 @@ class SlideSpecAgent:
             "document_ir": self._compact_document_ir(document_ir),
             "ppt_outline": ppt_outline,
             "company_analysis": company_analysis,
-            "document_analysis": document_analysis,
-            "design_spec": design_spec,
         }
 
         return [
@@ -414,3 +410,19 @@ class SlideSpecAgent:
 
             if not slide.page_role.strip():
                 raise ValueError(f"第 {slide.page} 页 page_role 不能为空")
+
+
+    def _truncate(self, text: str, max_len: int) -> str:
+        """
+        截断文本，避免上下文过长。
+        """
+
+        if not text:
+            return ""
+
+        text = str(text)
+
+        if len(text) <= max_len:
+            return text
+
+        return text[:max_len] + "..."
