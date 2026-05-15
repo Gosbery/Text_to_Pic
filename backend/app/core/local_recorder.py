@@ -83,6 +83,31 @@ def save_json_record(category: str, payload: Any, source_path: Optional[str] = N
     return output_path
 
 
+def save_text_record(
+    category: str,
+    content: str,
+    source_path: Optional[str] = None,
+    file_name: Optional[str] = None,
+) -> Path:
+    """把文本内容保存到本次执行的本地输出目录。
+
+    Args:
+        category: 输出类别目录名，例如 html。
+        content: 需要写入文件的文本内容。
+        source_path: 原始上传文件路径，用于复用同一次 run 目录。
+        file_name: 输出文件名，默认使用 category.html。
+
+    Returns:
+        实际写入的文本文件路径。
+    """
+    output_dir = _get_output_run(source_path) / category
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_path = output_dir / (file_name or f"{category}.html")
+    output_path.write_text(content, encoding="utf-8")
+    return output_path
+
+
 def save_uploaded_file(source_path: str) -> Path:
     """把上传源文件复制到本次执行的本地输出归档目录。
 
