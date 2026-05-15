@@ -140,6 +140,26 @@ class SlideSpec(BaseModel):
 class DeckSpec(BaseModel):
     """整份 PPT 的可渲染结构化数据。"""
 
+    @model_validator(mode="before")
+    @classmethod
+    def wrap_slides_list(cls, data: Any) -> Any:
+        """兼容模型只返回 slides 数组的情况。
+
+        Args:
+            data: 模型返回的原始 DeckSpec 数据。
+
+        Returns:
+            DeckSpec 可校验的数据结构。
+        """
+        if isinstance(data, list):
+            return {
+                "ppt_title": "未命名 PPT",
+                "ppt_type": "presentation",
+                "slides": data,
+            }
+
+        return data
+
     ppt_title: str = Field(description="PPT 标题。")
 
     ppt_type: str = Field(description="PPT 类型，例如路演、尽调报告或产品介绍。")

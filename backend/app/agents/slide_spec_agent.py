@@ -58,7 +58,7 @@ class SlideSpecAgent:
             temperature=0.2,
         )
 
-        self.structured_llm = self.llm.with_structured_output(SlideSpec)
+        self.structured_llm = self.llm.with_structured_output(DeckSpec)
 
         if prompt_path is None:
             prompt_path = str(
@@ -156,8 +156,8 @@ class SlideSpecAgent:
         input_payload = {
             "user_requirement": user_requirement,
             "document_ir": self._compact_document_ir(document_ir),
-            "ppt_outline": ppt_outline,
-            "company_analysis": company_analysis,
+            "ppt_outline": self._dump_model_or_dict(ppt_outline),
+            "company_analysis": self._dump_model_or_dict(company_analysis),
         }
 
         return [
