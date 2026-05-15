@@ -106,6 +106,7 @@ ContentBlock 的 type 只能从以下值中选择：
 - risk：风险项，必须包含 items。
 - budget：预算或资金用途，必须包含 items。
 - scenario：应用场景，必须包含 items。
+- items 必须是对象数组，例如 [{"title": "要点", "content": "说明"}]，禁止输出 ["要点1", "要点2"] 这种字符串数组。
 - quote：引用或强调语。
 - image：图片占位或图片说明。
 - chart：图表占位或图表说明。

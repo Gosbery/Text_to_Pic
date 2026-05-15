@@ -231,6 +231,39 @@ function addBlock(slide, block, x, y, w, h) {
     });
 }
 /**
+ * 绘制四卡片页，将四个主题控制在 2x2 区域内避免横向拥挤。
+ *
+ * Args:
+ *   pptx: pptxgenjs 文档对象。
+ *   spec: 当前 SlideSpec。
+ *
+ * Returns:
+ *   无返回值。
+ */
+function addFourCardsSlide(pptx, spec) {
+    const slide = pptx.addSlide();
+    slide.background = { color: "F8FAFC" };
+    const top = addSlideHeader(slide, spec);
+    const blocks = spec.blocks ?? [];
+    const itemPanels = blocks.length === 1 && (blocks[0].items ?? []).length > 1
+        ? (blocks[0].items ?? [])
+        : [];
+    const panels = itemPanels.length
+        ? itemPanels.slice(0, 4)
+        : blocks.slice(0, 4).map((block) => ({
+            title: block.title,
+            content: block.content,
+            description: block.description,
+            items: block.items,
+        }));
+    const colors = ["244C75", "C56A2A", "4B7F52", "7A5C9D"];
+    panels.forEach((panel, index) => {
+        const col = index % 2;
+        const row = Math.floor(index / 2);
+        addItemPanel(slide, panel, MARGIN_X + col * 6.05, top + row * 2.82, 5.75, 2.55, colors[index % colors.length]);
+    });
+}
+/**
  * 绘制表格内容块。
  *
  * Args:
@@ -820,12 +853,101 @@ function addDataInsightSlide(pptx, spec) {
  * Returns:
  *   无返回值。
  */
+/**
+ * 绘制单 block 风险页，将风险 items 展开为横向三张卡片。
+ *
+ * Args:
+ *   pptx: pptxgenjs 文档对象。
+ *   spec: 当前 SlideSpec。
+ *   block: 包含风险 items 的内容块。
+ *
+ * Returns:
+ *   无返回值。
+ */
+function addRiskItemCardsSlide(pptx, spec, block) {
+    const slide = pptx.addSlide();
+    slide.background = { color: "F8FAFC" };
+    const top = addSlideHeader(slide, spec);
+    const items = (block.items ?? []).slice(0, 3);
+    const colors = ["C0392B", "D98B2B", "4B7F52"];
+    slide.addText(block.title ?? "核心风险", {
+        x: MARGIN_X,
+        y: top,
+        w: 11.9,
+        h: 0.34,
+        fontFace: "Microsoft YaHei",
+        fontSize: 14,
+        bold: true,
+        color: TITLE_COLOR,
+        margin: 0,
+        fit: "shrink",
+    });
+    items.forEach((item, index) => {
+        const x = MARGIN_X + index * 4.12;
+        const color = colors[index % colors.length];
+        const title = pick(item, ["title", "name"]) || `风险 ${index + 1}`;
+        const detail = pick(item, ["content", "description", "summary", "mitigation"]);
+        const level = pick(item, ["level", "risk_level"]) || `风险 ${index + 1}`;
+        slide.addShape("roundRect", {
+            x,
+            y: top + 0.68,
+            w: 3.82,
+            h: 4.58,
+            rectRadius: 0.08,
+            fill: { color: "FFFFFF" },
+            line: { color: BORDER_COLOR, width: 1 },
+        });
+        slide.addShape("rect", { x, y: top + 0.68, w: 3.82, h: 0.14, fill: { color }, line: { color } });
+        slide.addText(level, {
+            x: x + 0.24,
+            y: top + 1.02,
+            w: 1.4,
+            h: 0.24,
+            fontFace: "Microsoft YaHei",
+            fontSize: 9.5,
+            bold: true,
+            color,
+            margin: 0,
+            fit: "shrink",
+        });
+        slide.addText(title, {
+            x: x + 0.24,
+            y: top + 1.42,
+            w: 3.34,
+            h: 0.66,
+            fontFace: "Microsoft YaHei",
+            fontSize: 14,
+            bold: true,
+            color: TITLE_COLOR,
+            margin: 0,
+            fit: "shrink",
+            breakLine: false,
+        });
+        slide.addText(detail, {
+            x: x + 0.24,
+            y: top + 2.3,
+            w: 3.32,
+            h: 2.25,
+            fontFace: "Microsoft YaHei",
+            fontSize: 11,
+            color: TEXT_COLOR,
+            valign: "top",
+            margin: 0,
+            fit: "shrink",
+            breakLine: false,
+        });
+    });
+}
 function addRiskMatrixSlide(pptx, spec) {
     const riskBlocks = findBlocks(spec, ["risk"]);
     const supportBlocks = (spec.blocks ?? []).filter((block) => block.type !== "risk");
     const riskColors = ["C0392B", "D98B2B", "4B7F52"];
     if (!riskBlocks.length) {
         addGenericSlide(pptx, spec);
+        return;
+    }
+    if (riskBlocks.length === 1 && !supportBlocks.length && (riskBlocks[0].items ?? []).length > 1) {
+        addRiskItemCardsSlide(pptx, spec, riskBlocks[0]);
         return;
     }
     const slide = pptx.addSlide();
@@ -1359,6 +1481,9 @@ export async function exportDeckToPptx(deck) {
                 break;
             case "three_cards":
                 addThreeCardsSlide(pptx, spec);
+                break;
+            case "four_cards":
+                addFourCardsSlide(pptx, spec);
                 break;
             case "product_matrix":
                 addProductMatrixSlide(pptx, spec);

@@ -47,6 +47,41 @@ class ContentBlock(BaseModel):
     source: Optional[str] = Field(default=None, description="来源章节或表格")
     meta: Dict[str, Any] = Field(default_factory=dict, description="额外信息")
 
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_items(cls, data: Any) -> Any:
+        """兼容模型把 items 返回为字符串数组的情况。
+
+        Args:
+            data: ContentBlock 的原始输入数据。
+
+        Returns:
+            规范化后的 ContentBlock 输入数据；当 items 中出现字符串时，
+            会转为包含 title 和 content 的字典，避免 Pydantic 校验失败。
+        """
+        if not isinstance(data, dict):
+            return data
+
+        items = data.get("items")
+        if not isinstance(items, list):
+            return data
+
+        normalized_items = []
+        for index, item in enumerate(items, start=1):
+            if isinstance(item, dict):
+                normalized_items.append(item)
+                continue
+
+            normalized_items.append(
+                {
+                    "title": f"要点 {index}",
+                    "content": str(item),
+                }
+            )
+
+        data["items"] = normalized_items
+        return data
+
     @model_validator(mode="after")
     def validate_by_type(self):
         """

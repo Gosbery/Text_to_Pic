@@ -302,6 +302,23 @@ function renderThreeCardsSlide(slide: SlideSpec): string {
 }
 
 /**
+ * 渲染四卡片页，将单个 block 内的四个 items 展开为 2x2 主体布局。
+ *
+ * Args:
+ *   slide: 当前幻灯片。
+ *
+ * Returns:
+ *   四卡片页 HTML。
+ */
+function renderFourCardsSlide(slide: SlideSpec): string {
+  const blocks = slide.blocks ?? [];
+  const panels = blocks.length === 1 && (blocks[0].items ?? []).length > 1
+    ? ((blocks[0].items ?? []) as Record<string, unknown>[]).slice(0, 4).map(renderItemPanel).join("")
+    : blocks.slice(0, 4).map(renderPanelBlock).join("");
+  return `<section class="slide layout-four_cards">${renderSlideHeader(slide)}<main class="four-card-layout">${panels}</main></section>`;
+}
+
+/**
  * 渲染业务矩阵页，左侧表格右侧洞察面板。
  *
  * Args:
@@ -350,6 +367,13 @@ function renderRiskMatrixSlide(slide: SlideSpec): string {
   if (!riskBlocks.length) {
     return renderGenericSlide(slide);
   }
+
+  const singleRiskItems = (riskBlocks[0].items ?? []) as Record<string, unknown>[];
+  if (riskBlocks.length === 1 && !supportBlocks.length && singleRiskItems.length > 1) {
+    const cards = renderRiskCards(singleRiskItems.slice(0, 3));
+    return `<section class="slide layout-risk_matrix">${renderSlideHeader(slide)}<main class="risk-layout"><section class="risk-main item-cards"><h3 class="risk-section-title">${escapeHtml(riskBlocks[0].title)}</h3><div class="risk-card-grid">${cards}</div></section></main></section>`;
+  }
+
   const riskGroups = riskBlocks
     .slice(0, 2)
     .map((block, index) => {
@@ -472,6 +496,7 @@ const slideRenderers: Record<string, SlideHtmlRenderer> = {
   agenda: renderAgendaSlide,
   two_column: renderTwoColumnSlide,
   three_cards: renderThreeCardsSlide,
+  four_cards: renderFourCardsSlide,
   product_matrix: renderProductMatrixSlide,
   data_insight: renderDataInsightSlide,
   risk_matrix: renderRiskMatrixSlide,
@@ -540,6 +565,10 @@ export function renderDeckHtml(deck: DeckSpec): string {
     .three-card-layout .panel-block { min-height: 430px; }
     .panel-block h3 { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 3px solid #e8a94d; color: #10233f; font-size: 22px; }
     .panel-block > p { margin: 0; color: #4a5b70; font-size: 19px; line-height: 1.48; }
+    .four-card-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; height: 500px; padding-top: 24px; }
+    .four-card-layout .panel-block { min-height: 0; padding: 20px 22px; }
+    .four-card-layout .panel-block h3 { margin-bottom: 12px; font-size: 19px; }
+    .four-card-layout .panel-block > p { font-size: 15px; line-height: 1.42; }
     .item-row { padding: 13px 0; border-bottom: 1px solid #e5ebf2; }
     .item-row:last-child { border-bottom: none; }
     .item-row h4 { margin: 0 0 6px; color: #10233f; font-size: 17px; }
@@ -574,7 +603,12 @@ export function renderDeckHtml(deck: DeckSpec): string {
     .risk-layout.with-support { grid-template-columns: 7.2fr 4.6fr; }
     .risk-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .risk-main.grouped { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .risk-layout:not(.with-support) .risk-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .risk-main.item-cards { display: block; }
+    .risk-section-title { margin: 0 0 18px; color: #10233f; font-size: 22px; }
+    .risk-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .risk-card-grid .risk-card { min-height: 300px; padding: 22px; }
+    .risk-card-grid .risk-card h4 { font-size: 19px; line-height: 1.3; }
+    .risk-card-grid .risk-card p { font-size: 15px; line-height: 1.48; }
     .risk-group { padding: 22px; border-radius: 10px; background: #fff; border-top: 6px solid #c0392b; box-shadow: inset 0 0 0 1px #dce4ee; }
     .risk-group h3 { margin: 0 0 16px; color: #10233f; font-size: 21px; }
     .risk-group-1 { border-top-color: #d98b2b; }
