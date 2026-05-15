@@ -60,6 +60,17 @@ def _render_block_html(block):
     block_type = block.get("type", "text")
     title = f"<h3>{_escape_html(block.get('title'))}</h3>" if block.get("title") else ""
 
+    if block_type == "action" and block.get("items"):
+        cards = []
+        for item in block.get("items", []):
+            cards.append(
+                "<article class='info-card'>"
+                f"<h4>{_escape_html(_pick_item_text(item, ['title', 'name', 'action', 'task']))}</h4>"
+                f"<p>{_escape_html(_pick_item_text(item, ['content', 'description', 'owner', 'deadline', 'value']))}</p>"
+                "</article>"
+            )
+        return f"<section class='block block-action'>{title}<div class='card-grid'>{''.join(cards)}</div></section>"
+
     if block_type in {"text", "quote", "conclusion", "action"}:
         return f"<section class='block block-{block_type}'>{title}<p>{_escape_html(block.get('content'))}</p></section>"
 
@@ -85,13 +96,17 @@ def _render_block_html(block):
     if block_type == "risk":
         cards = []
         for item in block.get("items", []):
+            level = _pick_item_text(item, ["level"])
+            probability = _pick_item_text(item, ["probability"])
+            impact = _pick_item_text(item, ["impact"])
+            detail = _pick_item_text(item, ["mitigation", "content", "description"])
             cards.append(
                 "<article class='risk-card'>"
                 f"<h4>{_escape_html(_pick_item_text(item, ['name', 'title']))}</h4>"
-                f"<p><strong>等级：</strong>{_escape_html(_pick_item_text(item, ['level']))}</p>"
-                f"<p><strong>概率：</strong>{_escape_html(_pick_item_text(item, ['probability']))}</p>"
-                f"<p><strong>影响：</strong>{_escape_html(_pick_item_text(item, ['impact']))}</p>"
-                f"<p>{_escape_html(_pick_item_text(item, ['mitigation', 'description', 'content']))}</p>"
+                f"{f'<p><strong>等级：</strong>{_escape_html(level)}</p>' if level else ''}"
+                f"{f'<p><strong>概率：</strong>{_escape_html(probability)}</p>' if probability else ''}"
+                f"{f'<p><strong>影响：</strong>{_escape_html(impact)}</p>' if impact else ''}"
+                f"<p>{_escape_html(detail)}</p>"
                 "</article>"
             )
         return f"<section class='block block-risk'>{title}<div class='card-grid'>{''.join(cards)}</div></section>"
