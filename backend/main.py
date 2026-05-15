@@ -25,7 +25,7 @@ def _get_render_service_url() -> str:
     Returns:
         render-service 基础 URL，末尾不包含斜杠。
     """
-    return os.getenv("RENDER_SERVICE_URL", "http://localhost:3001").rstrip("/")
+    return os.getenv("RENDER_SERVICE_URL", "http://localhost:8002").rstrip("/")
 
 
 def _check_render_service():
