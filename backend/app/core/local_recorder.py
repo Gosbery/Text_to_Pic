@@ -108,6 +108,31 @@ def save_text_record(
     return output_path
 
 
+def save_binary_record(
+    category: str,
+    content: bytes,
+    source_path: Optional[str] = None,
+    file_name: Optional[str] = None,
+) -> Path:
+    """把二进制内容保存到本次执行的本地输出目录。
+
+    Args:
+        category: 输出类别目录名，例如 pptx。
+        content: 需要写入文件的二进制内容。
+        source_path: 原始上传文件路径，用于复用同一次 run 目录。
+        file_name: 输出文件名，默认使用 category.bin。
+
+    Returns:
+        实际写入的二进制文件路径。
+    """
+    output_dir = _get_output_run(source_path) / category
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_path = output_dir / (file_name or f"{category}.bin")
+    output_path.write_bytes(content)
+    return output_path
+
+
 def save_uploaded_file(source_path: str) -> Path:
     """把上传源文件复制到本次执行的本地输出归档目录。
 
