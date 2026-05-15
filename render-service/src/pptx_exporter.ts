@@ -211,19 +211,22 @@ function addBlock(slide: PptxSlide, block: ContentBlock, x: number, y: number, w
   }
 
   if (block.type === "metric") {
+    const valueH = Math.min(0.52, Math.max(0.3, bodyH * 0.45));
+    const descY = bodyY + valueH + 0.08;
+    const descH = Math.max(0.18, y + h - descY - 0.14);
     slide.addText(text(block.value), {
       x: bodyX,
       y: bodyY,
       w: bodyW,
-      h: 0.52,
+      h: valueH,
       fontFace: "Microsoft YaHei",
-      fontSize: 24,
+      fontSize: bodyH < 0.75 ? 18 : 24,
       bold: true,
       color: ACCENT_COLOR,
       margin: 0,
       fit: "shrink",
     });
-    slide.addText(text(block.description), { x: bodyX, y: bodyY + 0.62, w: bodyW, h: bodyH - 0.62, fontSize: 9.8, ...common });
+    slide.addText(text(block.description), { x: bodyX, y: descY, w: bodyW, h: descH, fontSize: bodyH < 0.75 ? 7.8 : 9.8, ...common });
     return;
   }
 
@@ -617,40 +620,46 @@ function addAgendaSlide(pptx: PptxDocument, spec: SlideSpec): void {
   const slide = pptx.addSlide();
   slide.background = { color: "F8FAFC" };
   const top = addSlideHeader(slide, spec);
-  const bullets = (spec.blocks ?? []).flatMap((block) => block.bullets ?? []).slice(0, 6);
+  const bullets = (spec.blocks ?? []).flatMap((block) => block.bullets ?? []);
+  const cols = 2;
+  const rows = Math.ceil(bullets.length / cols) || 1;
+  const gapY = 0.14;
+  const availableH = PPT_H - top - 0.42;
+  const cardH = Math.max(0.68, Math.min(1.05, (availableH - gapY * (rows - 1)) / rows));
+  const fontSize = bullets.length > 8 ? 8.8 : bullets.length > 6 ? 9.6 : 11.2;
 
   bullets.forEach((bullet, index) => {
-    const col = index % 2;
-    const row = Math.floor(index / 2);
+    const col = index % cols;
+    const row = Math.floor(index / cols);
     const x = MARGIN_X + col * 6.18;
-    const y = top + row * 1.35;
+    const y = top + row * (cardH + gapY);
     slide.addShape("roundRect", {
       x,
       y,
       w: 5.85,
-      h: 1.05,
+      h: cardH,
       rectRadius: 0.06,
       fill: { color: "FFFFFF" },
       line: { color: BORDER_COLOR, width: 1 },
     });
     slide.addText(String(index + 1).padStart(2, "0"), {
       x: x + 0.22,
-      y: y + 0.28,
+      y: y + Math.max(0.12, (cardH - 0.28) / 2),
       w: 0.6,
       h: 0.28,
       fontFace: "Microsoft YaHei",
-      fontSize: 14,
+      fontSize: bullets.length > 8 ? 11.5 : 14,
       bold: true,
       color: ACCENT_COLOR,
       margin: 0,
     });
     slide.addText(bullet, {
       x: x + 0.98,
-      y: y + 0.22,
+      y: y + 0.14,
       w: 4.55,
-      h: 0.46,
+      h: Math.max(0.34, cardH - 0.22),
       fontFace: "Microsoft YaHei",
-      fontSize: 11.2,
+      fontSize,
       bold: true,
       color: TITLE_COLOR,
       margin: 0,

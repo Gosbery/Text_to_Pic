@@ -4,7 +4,7 @@ import { exportDeckToPptx } from "./pptx_exporter.js";
 import type { DeckSpec } from "./types.js";
 
 const app = express();
-const port = Number(process.env.PORT ?? 3001);
+const port = Number(process.env.PORT ?? 8002);
 
 app.use(express.json({ limit: "20mb" }));
 

@@ -598,6 +598,11 @@ export function renderDeckHtml(deck: DeckSpec): string {
     .insight-hero strong { display: block; font-size: 54px; line-height: 1.05; color: #f3c778; }
     .insight-hero span { display: block; margin-top: 28px; font-size: 19px; line-height: 1.45; }
     .insight-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .insight-side .block:not(.block-metric) { grid-column: 1 / -1; }
+    .insight-side .block-metric { min-height: 122px; padding: 14px 16px; }
+    .insight-side .block-metric h3 { margin-bottom: 6px; font-size: 17px; line-height: 1.2; }
+    .insight-side .block-metric .metric-value { margin: 0 0 7px; font-size: 25px; line-height: 1.08; overflow-wrap: anywhere; }
+    .insight-side .block-metric p { margin: 0; font-size: 12px; line-height: 1.28; }
     .insight-side .block-table { grid-column: 1 / -1; }
     .risk-layout { display: grid; grid-template-columns: 1fr; gap: 18px; padding-top: 26px; }
     .risk-layout.with-support { grid-template-columns: 7.2fr 4.6fr; }

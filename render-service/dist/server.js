@@ -2,7 +2,7 @@ import express from "express";
 import { renderDeckHtml } from "./html_renderer.js";
 import { exportDeckToPptx } from "./pptx_exporter.js";
 const app = express();
-const port = Number(process.env.PORT ?? 3001);
+const port = Number(process.env.PORT ?? 8002);
 app.use(express.json({ limit: "20mb" }));
 /**
  * 基础校验 DeckSpec 请求体。

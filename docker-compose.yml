@@ -1,0 +1,27 @@
+services:
+  render-service:
+    build:
+      context: ./render-service
+    ports:
+      - "8002:8002"
+    environment:
+      PORT: "8002"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8002/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    depends_on:
+      render-service:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      RENDER_SERVICE_URL: http://render-service:8002
+    volumes:
+      - ./uploads:/uploads:ro
+      - ./backend/local_outputs:/app/local_outputs
