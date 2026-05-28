@@ -3,4 +3,8 @@ langchain-openai
 openai
 pydantic
 python-docx
+graphiti-core
 python-dotenv
+jinja2
+fastapi
+uvicorn

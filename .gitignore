@@ -3,3 +3,5 @@ __pycache__/
 uploads/
 backend/local_outputs/
 render-service/node_modules/
+**/node_modules/
+.superpowers/

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: {{ width_px }}px; height: {{ height_px }}px;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  {% if style == "festive" %}
+  body { background: linear-gradient(135deg, #c62828, #b71c1c); }
+  .main-title { color: #ffd54f; }
+  .sub-text { color: rgba(255,255,255,0.85); }
+  {% elif style == "tech" %}
+  body { background: linear-gradient(135deg, #0d47a1, #1565c0); }
+  .main-title { color: #ffffff; }
+  .sub-text { color: rgba(255,255,255,0.8); }
+  {% else %}
+  body { background: {{ color_scheme.bg }}; }
+  .main-title { color: {{ color_scheme.primary }}; }
+  .sub-text { color: #666; }
+  {% endif %}
+
+  .content-box { text-align: center; padding: 20px 30px; position: relative; z-index: 1; }
+  .main-title { font-size: 30px; font-weight: 700; letter-spacing: 4px; line-height: 1.4; }
+  .sub-text { font-size: 14px; margin-top: 8px; letter-spacing: 2px; }
+
+  {% if style != "festive" and style != "tech" %}
+  .left-stripe {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+    background: linear-gradient(180deg, {{ color_scheme.primary }}, {{ color_scheme.accent }});
+  }
+  {% endif %}
+
+  {% if "geometric_rings" in decorations %}
+  .geo-r1 {
+    position: absolute; top: -20px; left: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .geo-r2 {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 100px; height: 100px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.1);
+  }
+  {% endif %}
+
+  .body-items-row {
+    display: flex; justify-content: center; gap: 20px;
+    margin-top: 16px; flex-wrap: wrap;
+  }
+  .body-item-tag {
+    padding: 4px 14px; border-radius: 16px;
+    font-size: 12px; letter-spacing: 1px;
+    border: 1px solid currentColor; opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+  {% if style != "festive" and style != "tech" %}
+  <div class="left-stripe"></div>
+  {% endif %}
+
+  {% if "geometric_rings" in decorations %}
+  <div class="geo-r1"></div>
+  <div class="geo-r2"></div>
+  {% endif %}
+
+  <div class="content-box">
+    {% if subtitle %}
+    <div class="sub-text" style="font-size:11px;text-transform:uppercase;letter-spacing:4px;margin-bottom:6px;">{{ subtitle }}</div>
+    {% endif %}
+    <div class="main-title">{{ title }}</div>
+    {% if body_items %}
+    <div class="body-items-row">
+      {% for item in body_items[:4] %}
+      <span class="body-item-tag">{{ item }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="sub-text" style="margin-top:12px;font-size:12px;">
+      {% if org_name and event_name %}
+      {{ org_name }} · {{ event_name }}
+      {% elif footer %}
+      {{ footer }}
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
