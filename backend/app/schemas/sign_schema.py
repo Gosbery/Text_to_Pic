@@ -64,6 +64,9 @@ class SignResponse(BaseModel):
 
     success: bool = Field(default=True)
     png_path: Optional[str] = Field(default=None, description="PNG 文件本地路径")
+    beautified_png_path: Optional[str] = Field(
+        default=None, description="美化后的 PNG 文件本地路径"
+    )
     html: Optional[str] = Field(default=None, description="渲染后的 HTML")
     render_data: Optional[SignRenderData] = Field(default=None)
     error: Optional[str] = Field(default=None)

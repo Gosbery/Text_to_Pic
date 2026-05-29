@@ -10,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from app.agents.sign_agent import SignAgent
 from app.schemas.sign_schema import SignRequest, SignRenderData, SignResponse
+from app.services.beautify_service import beautify_png
 
 _TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates" / "signs"
 _jinja_env = Environment(loader=FileSystemLoader(str(_TEMPLATE_DIR)))
@@ -113,9 +114,19 @@ def generate_sign(request_data: SignRequest) -> SignResponse:
     png_path = output_dir / f"{safe_name}.png"
     png_path.write_bytes(png_bytes)
 
+    # Step 6: 图生图美化
+    beautified_path = None
+    try:
+        beautified_bytes = beautify_png(png_bytes, render_data.sign_type)
+        beautified_path = output_dir / f"{safe_name}_beautified.png"
+        beautified_path.write_bytes(beautified_bytes)
+    except Exception:
+        pass
+
     return SignResponse(
         success=True,
         png_path=str(png_path),
+        beautified_png_path=str(beautified_path) if beautified_path else None,
         html=html,
         render_data=render_data,
     )
