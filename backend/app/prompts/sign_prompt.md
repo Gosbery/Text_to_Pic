@@ -9,10 +9,11 @@
 ## 输出字段说明
 
 - sign_type: "entrance_stand"（立牌，竖版）或 "banner"（横幅，横版）
+- design_variant: "standard"（常规活动展架）或 "industrial_totem"（工厂门口异形工业导视牌）
 - style: "business" / "tech" / "festive" / "minimal"
 - title: 主标题，8字以内，简洁有力
 - subtitle: 副标题，15字以内
-- body_items: 要点列表，3-6条，每条不超过25个字。入场须知类要写具体规则，活动宣传类写亮点
+- body_items: 要点列表，3-6条。常规活动每条不超过25个字；工厂门口立牌每条不超过12个字，优先使用单行短句
 - footer: 底部文案，20字以内
 - org_name: 从用户输入中提取的组织名称，无法判断时用"某某公司"
 - event_name: 从用户输入中提取的活动名称，无法判断时合理推测
@@ -35,6 +36,13 @@
 - festive: 红色/金色系，喜庆氛围
 - minimal: 深灰 primary + 白色 bg，极简高级
 
+## 工厂入口立牌规则
+
+- 用户提到工厂、厂区、机加工、车间、工业园或大门时，使用 `sign_type: "entrance_stand"` 和 `design_variant: "industrial_totem"`。
+- 工业异形立牌固定使用蓝白风格：`primary: "#006bb6"`、`accent: "#ffffff"`、`bg: "#f2f4f5"`、`text: "#ffffff"`。
+- 工厂入场须知优先使用简洁规则：车辆减速慢行、进入厂区请登记、请佩戴安全帽、严禁烟火、非工作人员禁止入内。
+- 不要生成冗长句子，不要在正文中加入英文，不要让单条规则自然换行。
+
 ## 示例
 
 用户: "帮我做一个科技公司年会入场立牌"
@@ -42,6 +50,7 @@
 ```json
 {
   "sign_type": "entrance_stand",
+  "design_variant": "standard",
   "style": "tech",
   "title": "入 场 须 知",
   "subtitle": "2026 年会盛典",

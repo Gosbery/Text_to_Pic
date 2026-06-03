@@ -6,45 +6,61 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    width: {{ width_px }}px; height: {{ height_px }}px;
+    width: {{ width_px }}px;
+    height: {{ height_px }}px;
     font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 30%, #c8c8c8 100%);
-    overflow: hidden; position: relative;
+    overflow: hidden;
+    position: relative;
   }
 
-  /* 地面 */
   .floor {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    height: 18%; background: linear-gradient(180deg, #b8b8b8, #a0a0a0);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 18%;
+    background: linear-gradient(180deg, #b8b8b8, #a0a0a0);
     border-top: 1px solid #999;
   }
 
-  /* 地面反射光 */
   .floor::after {
-    content: ""; position: absolute; top: 0; left: 20%; right: 20%;
-    height: 1px; background: rgba(255,255,255,0.3);
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
   }
 
-  /* === 立牌整体容器 === */
   .sign-wrapper {
-    position: relative; z-index: 1;
-    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-bottom: 5%;
   }
 
-  /* 牌面投影 */
   .sign-shadow {
     position: absolute;
-    bottom: -10px; left: 5%; right: 5%;
-    height: 20px; background: rgba(0,0,0,0.15);
-    border-radius: 50%; filter: blur(8px);
+    bottom: -10px;
+    left: 5%;
+    right: 5%;
+    height: 20px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 50%;
+    filter: blur(8px);
     z-index: 0;
   }
 
-  /* === 铝合金边框牌体 === */
   .sign-board {
-    position: relative; z-index: 2;
+    position: relative;
+    z-index: 2;
     background: #ffffff;
     border: 12px solid;
     border-image: linear-gradient(180deg, #d4d4d4 0%, #a8a8a8 20%, #c0c0c0 50%, #9a9a9a 80%, #b0b0b0 100%) 1;
@@ -53,133 +69,191 @@
       inset 0 0 0 2px rgba(255,255,255,0.5),
       0 8px 30px rgba(0,0,0,0.25),
       0 2px 6px rgba(0,0,0,0.15);
-    padding: 6% 5%;
-    display: flex; flex-direction: column;
-    width: 82%; max-width: 82%;
+    padding: 5.5% 4.5%;
+    display: flex;
+    flex-direction: column;
+    width: 86%;
+    max-width: 86%;
   }
 
-  /* 内边框装饰线 */
   .sign-board::before {
-    content: ""; position: absolute;
-    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
     border: 1px solid rgba(0,0,0,0.06);
     pointer-events: none;
   }
 
-  /* === 顶部银色帽 === */
   .top-cap {
-    width: 86%; height: 6px;
+    width: 86%;
+    height: 6px;
     background: linear-gradient(180deg, #ddd, #aaa, #ccc);
     border-radius: 2px 2px 0 0;
     box-shadow: 0 -1px 3px rgba(0,0,0,0.1);
-    position: relative; z-index: 3;
+    position: relative;
+    z-index: 3;
   }
 
-  /* === 底部银色帽 === */
   .bottom-cap {
-    width: 86%; height: 6px;
+    width: 86%;
+    height: 6px;
     background: linear-gradient(180deg, #ccc, #999, #bbb);
     border-radius: 0 0 2px 2px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    position: relative; z-index: 3;
+    position: relative;
+    z-index: 3;
   }
 
-  /* === 两侧支撑杆 === */
   .poles {
-    display: flex; justify-content: space-between;
-    width: 86%; position: relative; z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    width: 86%;
+    position: relative;
+    z-index: 1;
   }
+
   .pole {
-    width: 8px; height: 60px;
+    width: 8px;
+    height: 60px;
     background: linear-gradient(90deg, #c0c0c0, #e0e0e0, #b0b0b0, #d8d8d8, #a8a8a8);
     border-radius: 2px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
   }
 
-  /* === 底座 === */
   .base {
-    width: 88%; height: 10px;
+    width: 88%;
+    height: 10px;
     background: linear-gradient(180deg, #b0b0b0, #888, #aaa);
     border-radius: 3px;
     box-shadow:
       0 4px 12px rgba(0,0,0,0.2),
       0 1px 3px rgba(0,0,0,0.1);
-    position: relative; z-index: 3;
+    position: relative;
+    z-index: 3;
   }
 
-  /* 底座底部橡胶 */
   .base::after {
-    content: ""; position: absolute;
-    bottom: -4px; left: 2px; right: 2px;
-    height: 4px; background: #555;
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 2px;
+    right: 2px;
+    height: 4px;
+    background: #555;
     border-radius: 0 0 3px 3px;
   }
 
-  /* ===== 牌面内容 ===== */
+  .no-wrap {
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
 
-  /* 顶部渐变标题带 */
   {% if "gradient_top_bar" in decorations %}
   .header-strip {
     background: linear-gradient(135deg, {{ color_scheme.primary }}, {{ color_scheme.accent }});
-    margin: -4% -3% 5% -3%; padding: 5% 6%;
-    text-align: center; color: #fff;
+    margin: -4% -3% 5% -3%;
+    padding: 5% 6%;
+    text-align: center;
+    color: #fff;
     position: relative;
   }
+
   .header-strip .main-title {
-    font-size: 1.6em; font-weight: 800; letter-spacing: 4px;
+    font-size: 1.72em;
+    font-weight: 900;
+    letter-spacing: 3px;
     text-shadow: 0 2px 4px rgba(0,0,0,0.2);
   }
+
   .header-strip .sub {
-    font-size: 0.85em; margin-top: 3px; opacity: 0.92; letter-spacing: 2px;
+    font-size: 0.88em;
+    margin-top: 3px;
+    opacity: 0.92;
+    letter-spacing: 1px;
+    font-weight: 600;
   }
+
   .header-strip .strip-divider {
-    width: 50px; height: 2px; background: rgba(255,255,255,0.5);
+    width: 50px;
+    height: 2px;
+    background: rgba(255,255,255,0.5);
     margin: 8px auto 0;
   }
   {% endif %}
 
-  /* 无渐变条时的头部 */
   {% if "gradient_top_bar" not in decorations %}
   .plain-header {
-    text-align: center; margin-bottom: 6%;
+    text-align: center;
+    margin-bottom: 6%;
     padding-bottom: 4%;
     border-bottom: 2px solid {{ color_scheme.primary }};
   }
+
   .plain-header .main-title {
-    font-size: 1.6em; font-weight: 800; letter-spacing: 4px;
+    font-size: 1.72em;
+    font-weight: 900;
+    letter-spacing: 3px;
     color: {{ color_scheme.primary }};
   }
+
   .plain-header .sub {
-    font-size: 0.8em; color: #999; margin-top: 3px; letter-spacing: 2px;
+    font-size: 0.84em;
+    color: #999;
+    margin-top: 3px;
+    letter-spacing: 1px;
+    font-weight: 600;
   }
+
   {% if "gold_line" in decorations %}
   .plain-header .gold-divider {
-    width: 60px; height: 1px; background: {{ color_scheme.accent }};
+    width: 60px;
+    height: 1px;
+    background: {{ color_scheme.accent }};
     margin: 8px auto 0;
   }
   {% endif %}
   {% endif %}
 
-  /* 内容区 */
   .body-zone {
-    flex: 1; display: flex; flex-direction: column; gap: 12px;
-    padding: 2% 2%; overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 2% 2%;
+    overflow: hidden;
   }
 
   {% if "numbered_circles" in decorations %}
   .item-row {
-    display: flex; align-items: flex-start; gap: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
   }
+
   .item-num {
-    min-width: 22px; height: 22px; border-radius: 50%;
-    background: {{ color_scheme.primary }}; color: #fff;
-    text-align: center; line-height: 22px; font-size: 11px;
-    flex-shrink: 0; font-weight: 700;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: {{ color_scheme.primary }};
+    color: #fff;
+    text-align: center;
+    line-height: 24px;
+    font-size: 11px;
+    flex-shrink: 0;
+    font-weight: 700;
     box-shadow: 0 2px 4px rgba(0,0,0,0.15);
   }
+
   .item-text {
-    font-size: 0.8em; color: {{ color_scheme.text }};
-    line-height: 1.7; padding-top: 2px;
+    font-size: 0.84em;
+    color: {{ color_scheme.text }};
+    line-height: 1.72;
+    padding-top: 1px;
+    font-weight: 500;
   }
   {% endif %}
 
@@ -187,39 +261,302 @@
   .item-left {
     padding-left: 12px;
     border-left: 3px solid {{ color_scheme.primary }};
-    font-size: 0.8em; color: {{ color_scheme.text }}; line-height: 1.7;
+    font-size: 0.8em;
+    color: {{ color_scheme.text }};
+    line-height: 1.7;
   }
   {% endif %}
 
-  /* 底部信息 */
   .footer-zone {
-    text-align: center; padding-top: 4%; margin-top: 2%;
+    text-align: center;
+    padding-top: 4%;
+    margin-top: 2%;
     border-top: 1px solid #e8e8e8;
-    font-size: 0.7em; color: #aaa; letter-spacing: 1px;
+    font-size: 0.68em;
+    color: #8f96a3;
+    letter-spacing: 0.5px;
+    font-weight: 600;
   }
 
-  /* 几何装饰圆圈 */
   {% if "geometric_rings" in decorations %}
   .deco-ring {
-    position: absolute; border-radius: 50%;
+    position: absolute;
+    border-radius: 50%;
     border: 1.5px solid {{ color_scheme.primary }};
-    opacity: 0.06; pointer-events: none;
+    opacity: 0.06;
+    pointer-events: none;
   }
   {% endif %}
+
+  .industrial-stage {
+    position: relative;
+    z-index: 1;
+    width: 74%;
+    height: 94%;
+    margin-top: 1%;
+  }
+
+  .industrial-totem {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(18px 22px 16px rgba(25, 39, 48, 0.24));
+  }
+
+  .totem-shell {
+    position: absolute;
+    top: 2%;
+    right: 5%;
+    width: 79%;
+    height: 86%;
+    overflow: hidden;
+    background:
+      linear-gradient(105deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 12%, rgba(255,255,255,0) 32%),
+      linear-gradient(160deg, #087bc5 0%, {{ color_scheme.primary }} 45%, #005c9c 100%);
+    border-radius: 15% 18% 4% 16% / 5% 4% 3% 9%;
+    clip-path: polygon(0 5%, 25% 0, 93% 3%, 100% 7%, 100% 100%, 52% 96%, 0 89%);
+    box-shadow:
+      inset 5px 0 0 rgba(255,255,255,0.17),
+      inset -8px 0 0 rgba(0,54,96,0.2),
+      8px 10px 0 rgba(28,72,98,0.18);
+  }
+
+  .totem-shell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 5%;
+    width: 2px;
+    height: 94%;
+    background: rgba(255,255,255,0.32);
+  }
+
+  .totem-crown {
+    position: absolute;
+    top: 2%;
+    right: 5%;
+    width: 79%;
+    height: 12%;
+    background: linear-gradient(145deg, rgba(31,155,220,0.58), rgba(0,93,160,0));
+    border-radius: 24% 22% 0 0 / 32% 25% 0 0;
+    clip-path: polygon(0 42%, 25% 0, 93% 20%, 100% 52%, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  .totem-wing {
+    position: absolute;
+    top: 22%;
+    left: 5%;
+    width: 33%;
+    height: 63%;
+    overflow: hidden;
+    background: linear-gradient(100deg, #ffffff 0%, #f7fbfd 78%, #d5e1e7 100%);
+    clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 91%);
+    box-shadow:
+      inset -5px 0 0 rgba(0,82,139,0.12),
+      7px 10px 0 rgba(43,63,74,0.12);
+  }
+
+  .totem-wing::before {
+    content: "";
+    position: absolute;
+    top: 9%;
+    left: 0;
+    width: 66%;
+    height: 28%;
+    background: repeating-linear-gradient(
+      180deg,
+      {{ color_scheme.primary }} 0 14px,
+      transparent 14px 29px
+    );
+    transform: skewY(-9deg);
+  }
+
+  .totem-wing::after {
+    content: "";
+    position: absolute;
+    bottom: 4%;
+    left: 0;
+    width: 100%;
+    height: 25%;
+    background: linear-gradient(135deg, rgba(230,237,241,0.62), rgba(255,255,255,0));
+  }
+
+  .industrial-totem .sign-board {
+    position: absolute;
+    top: 14%;
+    right: 10%;
+    z-index: 4;
+    width: 65%;
+    max-width: none;
+    height: 61%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-image: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .industrial-totem .sign-board::before {
+    display: none;
+  }
+
+  .totem-eyebrow {
+    color: rgba(255,255,255,0.72);
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+  }
+
+  .totem-title {
+    color: #fff;
+    font-size: 2.18em;
+    font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 1;
+    text-shadow: 0 2px 0 rgba(0,71,123,0.35);
+  }
+
+  .totem-title-rule {
+    width: 88px;
+    height: 4px;
+    margin: 19px 0 13px;
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  .totem-subtitle {
+    color: rgba(255,255,255,0.92);
+    font-size: 0.79em;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .totem-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    margin-top: 48px;
+  }
+
+  .totem-rule {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #fff;
+  }
+
+  .totem-rule-index {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    border: 1px solid rgba(255,255,255,0.78);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.62em;
+    font-weight: 800;
+    line-height: 21px;
+    text-align: center;
+  }
+
+  .totem-rule-text {
+    color: #fff;
+    font-size: 0.91em;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.35;
+  }
+
+  .totem-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.88);
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .totem-base {
+    position: absolute;
+    right: 0;
+    bottom: 3%;
+    width: 94%;
+    height: 7%;
+    background: linear-gradient(180deg, #717c82 0%, #596268 62%, #3e464a 100%);
+    clip-path: polygon(8% 0, 96% 0, 100% 20%, 100% 82%, 95% 100%, 0 100%, 0 26%);
+    box-shadow: 0 14px 10px rgba(20,30,35,0.22);
+  }
+
+  .totem-base::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 9%;
+    right: 3%;
+    height: 3px;
+    background: rgba(255,255,255,0.18);
+  }
+
+  .totem-foot {
+    position: absolute;
+    right: -3%;
+    bottom: 1.5%;
+    width: 100%;
+    height: 2%;
+    background: linear-gradient(180deg, #525b60, #343b3f);
+    border-radius: 2px;
+    box-shadow: 0 6px 8px rgba(0,0,0,0.2);
+  }
 </style>
 </head>
 <body>
-
-  <!-- 地面 -->
   <div class="floor"></div>
 
-  <!-- 立牌整体 -->
-  <div class="sign-wrapper">
+  {% if design_variant == "industrial_totem" %}
+  <div class="industrial-stage">
+    <div class="industrial-totem">
+      <div class="totem-wing"></div>
+      <div class="totem-shell"></div>
+      <div class="totem-crown"></div>
 
-    <!-- 顶部帽 -->
+      <div class="sign-board">
+        <div class="totem-eyebrow no-wrap">安全规范</div>
+        <div class="totem-title no-wrap">{{ title }}</div>
+        <div class="totem-title-rule"></div>
+        {% if subtitle %}<div class="totem-subtitle no-wrap">{{ subtitle }}</div>{% endif %}
+
+        <div class="totem-rules">
+          {% for item in body_items %}
+          <div class="totem-rule">
+            <span class="totem-rule-index">{{ loop.index }}</span>
+            <span class="totem-rule-text no-wrap">{{ item }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="totem-footer no-wrap">
+          {% if footer %}
+          {{ footer }}
+          {% elif org_name %}
+          {{ org_name }}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="totem-base"></div>
+      <div class="totem-foot"></div>
+    </div>
+  </div>
+  {% else %}
+  <div class="sign-wrapper">
     <div class="top-cap"></div>
 
-    <!-- 牌体 -->
     <div class="sign-board">
       {% if "geometric_rings" in decorations %}
       <div class="deco-ring" style="top:-5%;right:-8%;width:28%;height:28%;"></div>
@@ -228,14 +565,14 @@
 
       {% if "gradient_top_bar" in decorations %}
       <div class="header-strip">
-        <div class="main-title">{{ title }}</div>
-        {% if subtitle %}<div class="sub">{{ subtitle }}</div>{% endif %}
+        <div class="main-title no-wrap">{{ title }}</div>
+        {% if subtitle %}<div class="sub no-wrap">{{ subtitle }}</div>{% endif %}
         <div class="strip-divider"></div>
       </div>
       {% else %}
       <div class="plain-header">
-        <div class="main-title">{{ title }}</div>
-        {% if subtitle %}<div class="sub">{{ subtitle }}</div>{% endif %}
+        <div class="main-title no-wrap">{{ title }}</div>
+        {% if subtitle %}<div class="sub no-wrap">{{ subtitle }}</div>{% endif %}
         {% if "gold_line" in decorations %}<div class="gold-divider"></div>{% endif %}
       </div>
       {% endif %}
@@ -257,28 +594,23 @@
 
       <div class="footer-zone">
         {% if org_name and event_name %}
-        {{ org_name }} · {{ event_name }}
+        <span class="no-wrap">{{ org_name }} · {{ event_name }}</span>
         {% elif footer %}
-        {{ footer }}
+        <span class="no-wrap">{{ footer }}</span>
         {% endif %}
       </div>
     </div>
 
-    <!-- 底部帽 -->
     <div class="bottom-cap"></div>
 
-    <!-- 支撑杆 -->
     <div class="poles">
       <div class="pole"></div>
       <div class="pole"></div>
     </div>
 
-    <!-- 底座 -->
     <div class="base"></div>
-
-    <!-- 地面投影 -->
     <div class="sign-shadow"></div>
   </div>
-
+  {% endif %}
 </body>
 </html>

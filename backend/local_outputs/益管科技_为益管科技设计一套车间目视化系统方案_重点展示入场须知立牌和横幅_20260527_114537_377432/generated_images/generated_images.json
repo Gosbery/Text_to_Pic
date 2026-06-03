@@ -1,0 +1,38 @@
+[
+  {
+    "asset_path": "E:\\ppt_app\\backend\\local_outputs\\益管科技_为益管科技设计一套车间目视化系统方案_重点展示入场须知立牌和横幅_20260527_114537_377432\\generated_images\\page_02_入场须知立牌_design.png",
+    "caption": "设计效果示意",
+    "prompt": "Create an industrial visual identity proposal image for 入场须知立牌. Brand style: 蓝白科技风. Usage context: 制造车间内的入场须知立牌展示场景. Primary text focus: 入场须知立牌. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型. Size hint: 按现场空间定制. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The image should look like a polished factory signage proposal board, front-facing flat advertising design mockup, blue and white technology aesthetic, clean composition, professional manufacturing proposal quality.",
+    "scene_type": "入场须知立牌",
+    "image_source": "qwen_image_api",
+    "image_kind": "design_mockup",
+    "error_message": null
+  },
+  {
+    "asset_path": "",
+    "caption": "现场应用示意",
+    "prompt": "Create an industrial visual identity proposal image for 入场须知立牌. Brand style: 蓝白科技风. Usage context: 制造车间内的入场须知立牌展示场景. Primary text focus: 入场须知立牌. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型. Size hint: 按现场空间定制. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The image should look like a polished factory signage proposal board, realistic in-factory application scene mockup, blue and white technology aesthetic, clean composition, professional manufacturing proposal quality.",
+    "scene_type": "入场须知立牌",
+    "image_source": "placeholder",
+    "image_kind": "application_mockup",
+    "error_message": "simulated_failure"
+  },
+  {
+    "asset_path": "E:\\ppt_app\\backend\\local_outputs\\益管科技_为益管科技设计一套车间目视化系统方案_重点展示入场须知立牌和横幅_20260527_114537_377432\\generated_images\\page_03_横幅造型_design.png",
+    "caption": "设计效果示意",
+    "prompt": "Create an industrial visual identity proposal image for 横幅造型. Brand style: 蓝白科技风. Usage context: 制造车间内的横幅造型展示场景. Primary text focus: 横幅造型. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型. Size hint: 按现场空间定制. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The image should look like a polished factory signage proposal board, front-facing flat advertising design mockup, blue and white technology aesthetic, clean composition, professional manufacturing proposal quality.",
+    "scene_type": "横幅造型",
+    "image_source": "qwen_image_api",
+    "image_kind": "design_mockup",
+    "error_message": null
+  },
+  {
+    "asset_path": "",
+    "caption": "现场应用示意",
+    "prompt": "Create an industrial visual identity proposal image for 横幅造型. Brand style: 蓝白科技风. Usage context: 制造车间内的横幅造型展示场景. Primary text focus: 横幅造型. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型. Size hint: 按现场空间定制. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The image should look like a polished factory signage proposal board, realistic in-factory application scene mockup, blue and white technology aesthetic, clean composition, professional manufacturing proposal quality.",
+    "scene_type": "横幅造型",
+    "image_source": "placeholder",
+    "image_kind": "application_mockup",
+    "error_message": "simulated_failure"
+  }
+]

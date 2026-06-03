@@ -1,0 +1,25 @@
+{
+  "sign_type": "banner",
+  "design_variant": "standard",
+  "style": "festive",
+  "title": "盛大开业",
+  "subtitle": "恭候光临·开业有礼",
+  "body_items": [
+    "全场商品8折优惠，限时抢购",
+    "进店消费满额即送精美礼品",
+    "开业当天免费品尝特色饮品"
+  ],
+  "footer": "地址：某某商业街12号 电话：1234567890",
+  "org_name": "某某公司",
+  "event_name": "开业庆典",
+  "color_scheme": {
+    "primary": "#c62828",
+    "accent": "#ffb300",
+    "bg": "#fff8e1",
+    "text": "#333333"
+  },
+  "decorations": [
+    "gradient_top_bar",
+    "gold_line"
+  ]
+}

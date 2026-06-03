@@ -1,0 +1,202 @@
+{
+  "ppt_title": "益管科技主题生成 Demo",
+  "ppt_type": "theme_to_visual_solution",
+  "target_audience": "现场演示客户",
+  "narrative": "根据一句话主题生成可复用的立牌主视觉与应用场景方案页。",
+  "slides": [
+    {
+      "id": "slide_001",
+      "page": 1,
+      "layout": "cover",
+      "page_role": "cover",
+      "title": "益管科技车间目视化系统设计方案",
+      "subtitle": "Theme to Visual Solution Demo",
+      "key_message": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型。",
+      "blocks": []
+    },
+    {
+      "id": "slide_002",
+      "page": 2,
+      "layout": "yiguan_showcase",
+      "page_role": "solution_detail",
+      "title": "益管科技车间目视化系统设计方案",
+      "subtitle": "入场须知立牌",
+      "key_message": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型",
+      "blocks": [
+        {
+          "type": "metric",
+          "title": "编号",
+          "value": "05",
+          "description": "入场须知立牌"
+        },
+        {
+          "type": "text",
+          "title": "适用说明",
+          "content": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型"
+        },
+        {
+          "type": "card",
+          "title": "规格参数",
+          "items": [
+            {
+              "title": "物料类型",
+              "content": "standee"
+            },
+            {
+              "title": "规格尺寸",
+              "content": "按现场空间定制"
+            },
+            {
+              "title": "画面比例",
+              "content": "9:16"
+            },
+            {
+              "title": "材质工艺",
+              "content": "铝型材框架 + 高清写真"
+            },
+            {
+              "title": "安装方式",
+              "content": "墙面固定或立式安装"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "title": "主视觉设计稿",
+          "description": "入场须知立牌主视觉设计稿",
+          "meta": {
+            "assetPath": "E:\\ppt_app\\backend\\local_outputs\\益管科技_为益管科技设计一套车间目视化系统方案_重点展示入场须知立牌和横幅_20260527_171513_508783\\generated_images\\page_02_入场须知立牌_design.png",
+            "caption": "主视觉设计稿",
+            "prompt": "Create a polished industrial signage proposal for a standee. Scene type: 入场须知立牌. Brand style: 蓝白科技风. Usage context: 制造车间内的入场须知立牌展示场景. Primary text focus: 入场须知立牌. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型. Size hint: 按现场空间定制. Original size text: not provided. Target aspect ratio: 9:16. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The output should respect the target aspect ratio and look production-ready. Composition requirement: front-facing isolated material mockup, focus on the signboard itself only, no full PPT page layout, no extra framing container. Use a blue and white technology aesthetic, clean composition, sharp typography, professional manufacturing proposal quality.",
+            "sceneType": "入场须知立牌",
+            "assetType": "standee",
+            "imageSource": "qwen_image_api",
+            "targetAspectRatio": "9:16",
+            "sizeOriginalText": "",
+            "outputWidth": 768,
+            "outputHeight": 1365,
+            "outputSize": "768x1365"
+          }
+        },
+        {
+          "type": "image",
+          "title": "应用场景示意",
+          "description": "入场须知立牌应用场景示意",
+          "meta": {
+            "assetPath": "",
+            "caption": "应用场景示意",
+            "prompt": "Create a polished industrial signage proposal for a standee. Scene type: 入场须知立牌. Brand style: 蓝白科技风. Usage context: 制造车间内的入场须知立牌展示场景. Primary text focus: 入场须知立牌. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型. Size hint: 按现场空间定制. Original size text: not provided. Target aspect ratio: 9:16. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The output should respect the target aspect ratio and look production-ready. Composition requirement: realistic deployment scene using the same material design, keep the signboard readable, show surrounding factory context as supporting background only. Use a blue and white technology aesthetic, clean composition, sharp typography, professional manufacturing proposal quality.",
+            "sceneType": "入场须知立牌",
+            "assetType": "standee",
+            "imageSource": "placeholder",
+            "targetAspectRatio": "9:16",
+            "sizeOriginalText": "",
+            "outputWidth": 768,
+            "outputHeight": 1365,
+            "outputSize": "768x1365"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slide_003",
+      "page": 3,
+      "layout": "yiguan_showcase",
+      "page_role": "solution_detail",
+      "title": "益管科技车间目视化系统设计方案",
+      "subtitle": "横幅造型",
+      "key_message": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型",
+      "blocks": [
+        {
+          "type": "metric",
+          "title": "编号",
+          "value": "07",
+          "description": "横幅造型"
+        },
+        {
+          "type": "text",
+          "title": "适用说明",
+          "content": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型"
+        },
+        {
+          "type": "card",
+          "title": "规格参数",
+          "items": [
+            {
+              "title": "物料类型",
+              "content": "banner"
+            },
+            {
+              "title": "规格尺寸",
+              "content": "按现场空间定制"
+            },
+            {
+              "title": "画面比例",
+              "content": "16:9"
+            },
+            {
+              "title": "材质工艺",
+              "content": "铝型材框架 + 高清写真"
+            },
+            {
+              "title": "安装方式",
+              "content": "墙面固定或立式安装"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "title": "主视觉设计稿",
+          "description": "横幅造型主视觉设计稿",
+          "meta": {
+            "assetPath": "E:\\ppt_app\\backend\\local_outputs\\益管科技_为益管科技设计一套车间目视化系统方案_重点展示入场须知立牌和横幅_20260527_171513_508783\\generated_images\\page_03_横幅造型_design.png",
+            "caption": "主视觉设计稿",
+            "prompt": "Create a polished industrial signage proposal for a banner. Scene type: 横幅造型. Brand style: 蓝白科技风. Usage context: 制造车间内的横幅造型展示场景. Primary text focus: 横幅造型. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型. Size hint: 按现场空间定制. Original size text: not provided. Target aspect ratio: 16:9. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The output should respect the target aspect ratio and look production-ready. Composition requirement: front-facing isolated material mockup, focus on the signboard itself only, no full PPT page layout, no extra framing container. Use a blue and white technology aesthetic, clean composition, sharp typography, professional manufacturing proposal quality.",
+            "sceneType": "横幅造型",
+            "assetType": "banner",
+            "imageSource": "qwen_image_api",
+            "targetAspectRatio": "16:9",
+            "sizeOriginalText": "",
+            "outputWidth": 768,
+            "outputHeight": 1365,
+            "outputSize": "768x1365"
+          }
+        },
+        {
+          "type": "image",
+          "title": "应用场景示意",
+          "description": "横幅造型应用场景示意",
+          "meta": {
+            "assetPath": "",
+            "caption": "应用场景示意",
+            "prompt": "Create a polished industrial signage proposal for a banner. Scene type: 横幅造型. Brand style: 蓝白科技风. Usage context: 制造车间内的横幅造型展示场景. Primary text focus: 横幅造型. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型. Size hint: 按现场空间定制. Original size text: not provided. Target aspect ratio: 16:9. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The output should respect the target aspect ratio and look production-ready. Composition requirement: realistic deployment scene using the same material design, keep the signboard readable, show surrounding factory context as supporting background only. Use a blue and white technology aesthetic, clean composition, sharp typography, professional manufacturing proposal quality.",
+            "sceneType": "横幅造型",
+            "assetType": "banner",
+            "imageSource": "placeholder",
+            "targetAspectRatio": "16:9",
+            "sizeOriginalText": "",
+            "outputWidth": 768,
+            "outputHeight": 1365,
+            "outputSize": "768x1365"
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "companyName": "益管科技",
+    "brandEnglish": "YIGUAN TECH",
+    "themeTagline": "规范管理 / 提升效率 / 强化安全 / 塑造形象",
+    "sourcePrompt": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型。",
+    "generationMode": "theme_to_visual_solution",
+    "imageGenerationSummary": {
+      "requested_images": 4,
+      "generated_images": 2,
+      "placeholder_images": 2,
+      "scene_types": [
+        "入场须知立牌",
+        "横幅造型"
+      ]
+    }
+  }
+}

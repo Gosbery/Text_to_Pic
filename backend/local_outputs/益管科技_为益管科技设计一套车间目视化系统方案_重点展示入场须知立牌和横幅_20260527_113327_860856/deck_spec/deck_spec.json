@@ -1,0 +1,162 @@
+{
+  "ppt_title": "益管科技主题生成 Demo",
+  "ppt_type": "theme_to_visual_solution",
+  "target_audience": "现场演示客户",
+  "narrative": "根据一句话主题生成厂内广告平面与展示牌方案页。",
+  "slides": [
+    {
+      "id": "slide_001",
+      "page": 1,
+      "layout": "cover",
+      "page_role": "cover",
+      "title": "益管科技车间目视化系统设计方案",
+      "subtitle": "Theme to Visual Solution Demo",
+      "key_message": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范",
+      "blocks": []
+    },
+    {
+      "id": "slide_002",
+      "page": 2,
+      "layout": "yiguan_showcase",
+      "page_role": "solution_detail",
+      "title": "益管科技车间目视化系统设计方案",
+      "subtitle": "入场须知立牌",
+      "key_message": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理",
+      "blocks": [
+        {
+          "type": "metric",
+          "title": "编号",
+          "value": "05",
+          "description": "入场须知立牌"
+        },
+        {
+          "type": "text",
+          "title": "适用说明",
+          "content": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理"
+        },
+        {
+          "type": "card",
+          "title": "规格参数",
+          "items": [
+            {
+              "title": "规格尺寸",
+              "content": "按现场空间定制"
+            },
+            {
+              "title": "材质工艺",
+              "content": "铝型材框架 + 高清写真"
+            },
+            {
+              "title": "安装方式",
+              "content": "墙面固定或立式安装"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "title": "设计效果示意",
+          "description": "入场须知立牌设计效果示意",
+          "meta": {
+            "assetPath": "",
+            "caption": "设计效果示意",
+            "prompt": "Create an industrial visual identity proposal image for 入场须知立牌. Brand style: 蓝白科技风. Usage context: 制造车间内的入场须知立牌展示场景. Primary text focus: 入场须知立牌. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理. Size hint: 按现场空间定制. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The image should look like a polished factory signage proposal board, front-facing flat advertising design mockup, blue and white technology aesthetic, clean composition, professional manufacturing proposal quality.",
+            "sceneType": "入场须知立牌",
+            "imageSource": "placeholder"
+          }
+        },
+        {
+          "type": "image",
+          "title": "现场应用示意",
+          "description": "入场须知立牌现场应用示意",
+          "meta": {
+            "assetPath": "",
+            "caption": "现场应用示意",
+            "prompt": "Create an industrial visual identity proposal image for 入场须知立牌. Brand style: 蓝白科技风. Usage context: 制造车间内的入场须知立牌展示场景. Primary text focus: 入场须知立牌. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理. Size hint: 按现场空间定制. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The image should look like a polished factory signage proposal board, realistic in-factory application scene mockup, blue and white technology aesthetic, clean composition, professional manufacturing proposal quality.",
+            "sceneType": "入场须知立牌",
+            "imageSource": "placeholder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slide_003",
+      "page": 3,
+      "layout": "yiguan_showcase",
+      "page_role": "solution_detail",
+      "title": "益管科技车间目视化系统设计方案",
+      "subtitle": "横幅造型",
+      "key_message": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理",
+      "blocks": [
+        {
+          "type": "metric",
+          "title": "编号",
+          "value": "07",
+          "description": "横幅造型"
+        },
+        {
+          "type": "text",
+          "title": "适用说明",
+          "content": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理"
+        },
+        {
+          "type": "card",
+          "title": "规格参数",
+          "items": [
+            {
+              "title": "规格尺寸",
+              "content": "按现场空间定制"
+            },
+            {
+              "title": "材质工艺",
+              "content": "铝型材框架 + 高清写真"
+            },
+            {
+              "title": "安装方式",
+              "content": "墙面固定或立式安装"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "title": "设计效果示意",
+          "description": "横幅造型设计效果示意",
+          "meta": {
+            "assetPath": "",
+            "caption": "设计效果示意",
+            "prompt": "Create an industrial visual identity proposal image for 横幅造型. Brand style: 蓝白科技风. Usage context: 制造车间内的横幅造型展示场景. Primary text focus: 横幅造型. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理. Size hint: 按现场空间定制. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The image should look like a polished factory signage proposal board, front-facing flat advertising design mockup, blue and white technology aesthetic, clean composition, professional manufacturing proposal quality.",
+            "sceneType": "横幅造型",
+            "imageSource": "placeholder"
+          }
+        },
+        {
+          "type": "image",
+          "title": "现场应用示意",
+          "description": "横幅造型现场应用示意",
+          "meta": {
+            "assetPath": "",
+            "caption": "现场应用示意",
+            "prompt": "Create an industrial visual identity proposal image for 横幅造型. Brand style: 蓝白科技风. Usage context: 制造车间内的横幅造型展示场景. Primary text focus: 横幅造型. Supporting message: 为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理. Size hint: 按现场空间定制. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The image should look like a polished factory signage proposal board, realistic in-factory application scene mockup, blue and white technology aesthetic, clean composition, professional manufacturing proposal quality.",
+            "sceneType": "横幅造型",
+            "imageSource": "placeholder"
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "companyName": "益管科技",
+    "brandEnglish": "YIGUAN TECH",
+    "themeTagline": "规范管理 / 提升效率 / 强化安全 / 塑造形象",
+    "sourcePrompt": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型，蓝白科技风，强化安全与规范管理。",
+    "generationMode": "theme_to_visual_solution",
+    "imageGenerationSummary": {
+      "requested_images": 4,
+      "generated_images": 0,
+      "placeholder_images": 4,
+      "scene_types": [
+        "入场须知立牌",
+        "横幅造型"
+      ]
+    }
+  }
+}

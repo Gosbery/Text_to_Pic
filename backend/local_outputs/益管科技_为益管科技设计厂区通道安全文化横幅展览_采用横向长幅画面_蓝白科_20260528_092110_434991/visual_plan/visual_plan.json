@@ -1,0 +1,20 @@
+[
+  {
+    "page_number": 2,
+    "page_code": "05",
+    "scene_type": "横幅造型",
+    "asset_type": "banner",
+    "usage_context": "厂区环境中的横幅造型展示场景",
+    "brand_style": "蓝白科技风",
+    "primary_text": "横幅造型",
+    "supporting_text": "为益管科技设计厂区通道安全文化横幅展览，采用横向长幅画面，蓝白科技风，尺寸 8*3m，突出安全标语、制度宣导、连续展陈与远距离可读性",
+    "size_hint": "8*3m",
+    "size_original_text": "8*3m",
+    "target_aspect_ratio": "8:3",
+    "target_width": 8.0,
+    "target_height": 3.0,
+    "ratio_source": "user_provided",
+    "material_hint": "铝型材框架 + 高清写真",
+    "installation_hint": "墙面固定或立式安装"
+  }
+]

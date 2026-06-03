@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import PptxGenJS from "pptxgenjs";
 import type { ContentBlock, DeckSpec, SlideSpec } from "./types.js";
 
@@ -45,6 +46,165 @@ function pick(item: Record<string, unknown>, keys: string[]): string {
     }
   }
   return "";
+}
+
+/**
+ * 从图片 block 中读取本地图片路径。
+ *
+ * Args:
+ *   block: 当前内容块，期望为 `image` 类型。
+ *
+ * Returns:
+ *   可用的本地图片绝对路径；不存在或文件缺失时返回空字符串。
+ */
+function getImageAssetPath(block: ContentBlock): string {
+  const assetPath = block.meta?.assetPath;
+  if (typeof assetPath !== "string" || !assetPath.trim()) {
+    return "";
+  }
+  return fs.existsSync(assetPath) ? assetPath : "";
+}
+
+/**
+ * 解析图片 block 的原始宽高信息。
+ *
+ * Args:
+ *   block: 当前图片内容块。
+ *
+ * Returns:
+ *   图片宽高；无法解析时返回 `null`。
+ */
+function getImageSourceSize(block: ContentBlock): { width: number; height: number } | null {
+  const width = Number(block.meta?.outputWidth);
+  const height = Number(block.meta?.outputHeight);
+  if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) {
+    return { width, height };
+  }
+
+  const ratio = typeof block.meta?.targetAspectRatio === "string" ? block.meta.targetAspectRatio : "";
+  const matched = ratio.match(/^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)$/);
+  if (!matched) {
+    return null;
+  }
+
+  const ratioWidth = Number(matched[1]);
+  const ratioHeight = Number(matched[2]);
+  if (!Number.isFinite(ratioWidth) || !Number.isFinite(ratioHeight) || ratioWidth <= 0 || ratioHeight <= 0) {
+    return null;
+  }
+  return { width: ratioWidth, height: ratioHeight };
+}
+
+/**
+ * 按原始比例将图片限制在指定区域内。
+ *
+ * Args:
+ *   sourceWidth: 图片原始宽度。
+ *   sourceHeight: 图片原始高度。
+ *   boxX: 容器左上角 X 坐标。
+ *   boxY: 容器左上角 Y 坐标。
+ *   boxWidth: 容器宽度。
+ *   boxHeight: 容器高度。
+ *
+ * Returns:
+ *   适合放置图片的目标坐标与尺寸。
+ */
+function fitImageToBox(
+  sourceWidth: number,
+  sourceHeight: number,
+  boxX: number,
+  boxY: number,
+  boxWidth: number,
+  boxHeight: number,
+): { x: number; y: number; w: number; h: number } {
+  const scale = Math.min(boxWidth / sourceWidth, boxHeight / sourceHeight);
+  const width = sourceWidth * scale;
+  const height = sourceHeight * scale;
+  return {
+    x: boxX + (boxWidth - width) / 2,
+    y: boxY + (boxHeight - height) / 2,
+    w: width,
+    h: height,
+  };
+}
+
+/**
+ * 在指定区域中绘制图片或占位说明。
+ *
+ * Args:
+ *   slide: pptxgenjs 的页面对象。
+ *   block: 当前图片内容块。
+ *   x: 内容区左上角 X 坐标。
+ *   y: 内容区左上角 Y 坐标。
+ *   w: 内容区宽度。
+ *   h: 内容区高度。
+ *   showCaption: 是否在底部补充图片标题。
+ *
+ * Returns:
+ *   无返回值。
+ */
+function addImageContent(
+  slide: PptxSlide,
+  block: ContentBlock,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  showCaption = true,
+): void {
+  const caption = text(block.meta?.caption ?? block.title ?? block.description);
+  const assetPath = getImageAssetPath(block);
+  const captionHeight = showCaption && caption ? 0.28 : 0;
+  const imageBoxHeight = Math.max(0.24, h - captionHeight);
+
+  slide.addShape("roundRect", {
+    x,
+    y,
+    w,
+    h: imageBoxHeight,
+    rectRadius: 0.05,
+    fill: { color: "F8FAFC" },
+    line: { color: "E5EBF2", width: 0.8 },
+  });
+
+  if (!assetPath) {
+    slide.addText(text(block.description ?? block.content ?? "图片待补充"), {
+      x: x + 0.18,
+      y: y + imageBoxHeight / 2 - 0.18,
+      w: w - 0.36,
+      h: 0.36,
+      fontFace: "Microsoft YaHei",
+      fontSize: 10,
+      color: MUTED_COLOR,
+      align: "center",
+      valign: "mid",
+      italic: true,
+      margin: 0,
+      fit: "shrink",
+    });
+  } else {
+    const sourceSize = getImageSourceSize(block) ?? { width: 1, height: 1 };
+    const placed = fitImageToBox(sourceSize.width, sourceSize.height, x + 0.08, y + 0.08, w - 0.16, imageBoxHeight - 0.16);
+    slide.addImage({
+      path: assetPath,
+      ...placed,
+    });
+  }
+
+  if (captionHeight > 0) {
+    slide.addText(caption, {
+      x,
+      y: y + imageBoxHeight + 0.04,
+      w,
+      h: captionHeight,
+      fontFace: "Microsoft YaHei",
+      fontSize: 9,
+      color: MUTED_COLOR,
+      align: "center",
+      margin: 0,
+      fit: "shrink",
+    });
+  }
 }
 
 /**
@@ -181,6 +341,20 @@ function addPanel(slide: PptxSlide, x: number, y: number, w: number, h: number, 
  * Returns:
  *   无返回值。
  */
+/**
+ * 将单个内容块渲染为 PPT 元素。
+ *
+ * Args:
+ *   slide: pptxgenjs 的页面对象。
+ *   block: 当前内容块。
+ *   x: 容器左上角 X 坐标。
+ *   y: 容器左上角 Y 坐标。
+ *   w: 容器宽度。
+ *   h: 容器高度。
+ *
+ * Returns:
+ *   无返回值。
+ */
 function addBlock(slide: PptxSlide, block: ContentBlock, x: number, y: number, w: number, h: number): void {
   const bodyY = addPanel(slide, x, y, w, h, block.title);
   const bodyX = x + 0.16;
@@ -237,6 +411,11 @@ function addBlock(slide: PptxSlide, block: ContentBlock, x: number, y: number, w
 
   if (["risk", "card", "timeline", "budget", "scenario"].includes(block.type)) {
     addItems(slide, block, bodyX, bodyY, bodyW, bodyH);
+    return;
+  }
+
+  if (block.type === "image") {
+    addImageContent(slide, block, bodyX, bodyY, bodyW, bodyH);
     return;
   }
 
@@ -493,6 +672,144 @@ function addGenericSlide(pptx: PptxDocument, spec: SlideSpec): void {
     const row = Math.floor(index / cols);
     const col = index % cols;
     addBlock(slide, block, MARGIN_X + col * (blockW + gap), top + row * (blockH + gap), blockW, blockH);
+  });
+}
+
+/**
+ * 绘制益管物料展示页，左侧展示规格信息，右侧展示图片样机。
+ *
+ * Args:
+ *   pptx: pptxgenjs 文档对象。
+ *   spec: 当前 SlideSpec。
+ *
+ * Returns:
+ *   无返回值。
+ */
+function addYiguanShowcaseSlide(pptx: PptxDocument, spec: SlideSpec): void {
+  const slide = pptx.addSlide();
+  slide.background = { color: "F8FAFC" };
+  const top = addSlideHeader(slide, spec);
+  const metricBlock = findBlocks(spec, ["metric"])[0];
+  const textBlock = findBlocks(spec, ["text", "quote", "conclusion"])[0];
+  const cardBlock = findBlocks(spec, ["card", "scenario", "budget"])[0];
+  const imageBlocks = findBlocks(spec, ["image"]);
+  const renderableImages = imageBlocks.filter((block) => getImageAssetPath(block));
+  const displayImages = (renderableImages.length ? renderableImages : imageBlocks).slice(0, 2);
+
+  const leftX = MARGIN_X;
+  const leftW = 3.15;
+  const rightX = leftX + leftW + 0.28;
+  const rightW = 12.2 - leftW - 0.28;
+
+  slide.addShape("roundRect", {
+    x: leftX,
+    y: top,
+    w: leftW,
+    h: 1.34,
+    rectRadius: 0.08,
+    fill: { color: "183B6B" },
+    line: { color: "183B6B" },
+  });
+  slide.addText(text(metricBlock?.value ?? String(spec.page).padStart(2, "0")), {
+    x: leftX + 0.22,
+    y: top + 0.18,
+    w: 1.15,
+    h: 0.46,
+    fontFace: "Microsoft YaHei",
+    fontSize: 28,
+    bold: true,
+    color: "FFFFFF",
+    margin: 0,
+    fit: "shrink",
+  });
+  slide.addText(text(metricBlock?.description ?? spec.subtitle ?? spec.title), {
+    x: leftX + 0.22,
+    y: top + 0.72,
+    w: leftW - 0.44,
+    h: 0.34,
+    fontFace: "Microsoft YaHei",
+    fontSize: 13,
+    bold: true,
+    color: "FFFFFF",
+    margin: 0,
+    fit: "shrink",
+  });
+
+  const introY = top + 1.55;
+  addBlock(slide, {
+    type: "text",
+    title: textBlock?.title ?? "适用说明",
+    content: text(textBlock?.content ?? spec.key_message ?? ""),
+  }, leftX, introY, leftW, 1.42);
+
+  const specY = introY + 1.64;
+  slide.addShape("roundRect", {
+    x: leftX,
+    y: specY,
+    w: leftW,
+    h: 2.36,
+    rectRadius: 0.08,
+    fill: { color: "FFFFFF" },
+    line: { color: BORDER_COLOR, width: 1 },
+  });
+  slide.addText(cardBlock?.title ?? "规格参数", {
+    x: leftX + 0.18,
+    y: specY + 0.16,
+    w: leftW - 0.36,
+    h: 0.24,
+    fontFace: "Microsoft YaHei",
+    fontSize: 12.5,
+    bold: true,
+    color: TITLE_COLOR,
+    margin: 0,
+    fit: "shrink",
+  });
+  addItemRows(slide, (cardBlock?.items ?? []) as Record<string, unknown>[], leftX + 0.18, specY + 0.5, leftW - 0.36, 0.45);
+
+  if (displayImages.length <= 1) {
+    slide.addShape("roundRect", {
+      x: rightX,
+      y: top,
+      w: rightW,
+      h: 5.35,
+      rectRadius: 0.08,
+      fill: { color: "FFFFFF" },
+      line: { color: BORDER_COLOR, width: 1 },
+    });
+    const imageBlock = displayImages[0];
+    if (imageBlock) {
+      addImageContent(slide, imageBlock, rightX + 0.22, top + 0.22, rightW - 0.44, 4.95);
+    } else {
+      slide.addText("当前页暂无可用图片", {
+        x: rightX + 0.3,
+        y: top + 2.42,
+        w: rightW - 0.6,
+        h: 0.3,
+        fontFace: "Microsoft YaHei",
+        fontSize: 11,
+        color: MUTED_COLOR,
+        italic: true,
+        align: "center",
+        margin: 0,
+      });
+    }
+    return;
+  }
+
+  const imageGap = 0.22;
+  const imageW = (rightW - imageGap) / 2;
+  displayImages.forEach((block, index) => {
+    const x = rightX + index * (imageW + imageGap);
+    slide.addShape("roundRect", {
+      x,
+      y: top,
+      w: imageW,
+      h: 5.35,
+      rectRadius: 0.08,
+      fill: { color: "FFFFFF" },
+      line: { color: BORDER_COLOR, width: 1 },
+    });
+    addImageContent(slide, block, x + 0.18, top + 0.18, imageW - 0.36, 4.98);
   });
 }
 /**
@@ -1539,6 +1856,15 @@ function addSummarySlide(pptx: PptxDocument, spec: SlideSpec): void {
  * Returns:
  *   PPTX 文件的二进制 Buffer。
  */
+/**
+ * 将 DeckSpec 导出为可编辑的 PPTX Buffer。
+ *
+ * Args:
+ *   deck: 后端生成的整份 PPT 结构化数据。
+ *
+ * Returns:
+ *   PPTX 文件的二进制 Buffer。
+ */
 export async function exportDeckToPptx(deck: DeckSpec): Promise<Buffer> {
   const PptxGenCtor = (PptxGenJS as any).default ?? PptxGenJS;
   const pptx = new PptxGenCtor();
@@ -1596,6 +1922,9 @@ export async function exportDeckToPptx(deck: DeckSpec): Promise<Buffer> {
         break;
       case "title_content":
         addTitleContentSlide(pptx, spec);
+        break;
+      case "yiguan_showcase":
+        addYiguanShowcaseSlide(pptx, spec);
         break;
       default:
         addGenericSlide(pptx, spec);

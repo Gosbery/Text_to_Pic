@@ -1,0 +1,26 @@
+{
+  "sign_type": "entrance_stand",
+  "design_variant": "standard",
+  "style": "business",
+  "title": "入 场 须 知",
+  "subtitle": "2026 商务大会",
+  "body_items": [
+    "请凭入场券或有效证件入场",
+    "会议期间请保持手机静音",
+    "馆内禁止吸烟、禁止明火",
+    "服从现场工作人员指引"
+  ],
+  "footer": "期待您的到来，共聚盛会",
+  "org_name": "某某集团",
+  "event_name": "2026商务大会",
+  "color_scheme": {
+    "primary": "#1e3a8a",
+    "accent": "#ca8a04",
+    "bg": "#ffffff",
+    "text": "#0f172a"
+  },
+  "decorations": [
+    "gradient_top_bar",
+    "numbered_circles"
+  ]
+}

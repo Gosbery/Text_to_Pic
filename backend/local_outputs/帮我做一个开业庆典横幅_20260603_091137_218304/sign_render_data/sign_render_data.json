@@ -1,0 +1,27 @@
+{
+  "sign_type": "banner",
+  "design_variant": "standard",
+  "style": "festive",
+  "title": "开 业 大 吉",
+  "subtitle": "恭祝开业庆典圆满成功",
+  "body_items": [
+    "欢迎各位贵宾莅临庆典现场",
+    "感谢新老朋友的厚爱与支持",
+    "凭邀请函入场可享开业特惠",
+    "开业期间全场商品八折优惠"
+  ],
+  "footer": "携手共创辉煌明天，期待您的光临",
+  "org_name": "某某公司",
+  "event_name": "开业庆典",
+  "color_scheme": {
+    "primary": "#c62828",
+    "accent": "#ffd700",
+    "bg": "#fff8e1",
+    "text": "#4e342e"
+  },
+  "decorations": [
+    "gradient_top_bar",
+    "gold_line",
+    "numbered_circles"
+  ]
+}

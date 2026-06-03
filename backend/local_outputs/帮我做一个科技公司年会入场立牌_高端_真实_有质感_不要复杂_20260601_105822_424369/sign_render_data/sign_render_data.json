@@ -1,0 +1,26 @@
+{
+  "sign_type": "entrance_stand",
+  "style": "minimal",
+  "title": "入 场 须 知",
+  "subtitle": "2026 科技年会盛典",
+  "body_items": [
+    "请凭邀请函或电子凭证有序入场",
+    "入场后请随身佩戴嘉宾胸牌",
+    "会场内请保持手机静音或关机",
+    "请勿随意挪动专业设备与展品",
+    "听从工作人员指引，注意安全通道"
+  ],
+  "footer": "感谢您的莅临，共启智慧未来",
+  "org_name": "某科技有限公司",
+  "event_name": "2026科技年会盛典",
+  "color_scheme": {
+    "primary": "#1e2a3a",
+    "accent": "#c8a96e",
+    "bg": "#f8f7f4",
+    "text": "#2c2c2c"
+  },
+  "decorations": [
+    "gold_line",
+    "geometric_rings"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "sign_type": "entrance_stand",
+  "style": "tech",
+  "title": "入 场 须 知",
+  "subtitle": "2026 年度盛典",
+  "body_items": [
+    "请出示电子邀请函或身份凭证",
+    "签到后领取胸牌，全程佩戴",
+    "场内请保持手机静音或关机",
+    "禁止吸烟，易燃物请寄存门口",
+    "如有需协助，请联系佩戴蓝带的工作人员"
+  ],
+  "footer": "尊重规则，共筑一场高规格的相聚",
+  "org_name": "星核科技",
+  "event_name": "2026年度盛典",
+  "color_scheme": {
+    "primary": "#0A2540",
+    "accent": "#D4AF37",
+    "bg": "#FFFFFF",
+    "text": "#1E1E1E"
+  },
+  "decorations": [
+    "gradient_top_bar",
+    "numbered_circles",
+    "gold_line"
+  ]
+}

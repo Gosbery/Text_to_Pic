@@ -1,0 +1,54 @@
+{
+  "request_payload": {
+    "theme_prompt": "为益管科技设计厂区通道安全文化横幅展览，采用横向长幅画面，蓝白科技风，尺寸 8*3m，突出安全标语、制度宣导、连续展陈与远距离可读性",
+    "brand_name": "益管科技",
+    "brand_english": "YIGUAN TECH",
+    "brand_colors": "蓝白科技风",
+    "scene_types": [],
+    "size_info": null,
+    "material_info": null,
+    "installation_info": null,
+    "page_count": 2
+  },
+  "run_dir": "E:\\ppt_app\\backend\\local_outputs\\益管科技_为益管科技设计厂区通道安全文化横幅展览_采用横向长幅画面_蓝白科_20260528_092110_434991",
+  "generated_count": 0,
+  "placeholder_count": 2,
+  "tasks": [
+    {
+      "page_number": 2,
+      "page_code": "05",
+      "scene_type": "横幅造型",
+      "usage_context": "厂区环境中的横幅造型展示场景",
+      "design_image": {
+        "asset_path": "",
+        "caption": "主视觉设计稿",
+        "prompt": "Create a polished industrial signage proposal for a banner. Scene type: 横幅造型. Brand style: 蓝白科技风. Usage context: 厂区环境中的横幅造型展示场景. Primary text focus: 横幅造型. Supporting message: 为益管科技设计厂区通道安全文化横幅展览，采用横向长幅画面，蓝白科技风，尺寸 8*3m，突出安全标语、制度宣导、连续展陈与远距离可读性. Size hint: 8*3m. Original size text: 8*3m. Target aspect ratio: 8:3. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The output should respect the target aspect ratio and look production-ready. Composition requirement: front-facing isolated material mockup, focus on the signboard itself only, no full PPT page layout, no extra framing container. Use a blue and white technology aesthetic, clean composition, sharp typography, professional manufacturing proposal quality.",
+        "scene_type": "横幅造型",
+        "asset_type": "banner",
+        "image_source": "placeholder",
+        "image_kind": "design_mockup",
+        "target_aspect_ratio": "8:3",
+        "size_original_text": "8*3m",
+        "output_width": 1365,
+        "output_height": 768,
+        "output_size": "1365x768",
+        "error_message": "qwen_image_api_request_failed"
+      },
+      "application_image": {
+        "asset_path": "",
+        "caption": "应用场景示意",
+        "prompt": "Create a polished industrial signage proposal for a banner. Scene type: 横幅造型. Brand style: 蓝白科技风. Usage context: 厂区环境中的横幅造型展示场景. Primary text focus: 横幅造型. Supporting message: 为益管科技设计厂区通道安全文化横幅展览，采用横向长幅画面，蓝白科技风，尺寸 8*3m，突出安全标语、制度宣导、连续展陈与远距离可读性. Size hint: 8*3m. Original size text: 8*3m. Target aspect ratio: 8:3. Material hint: 铝型材框架 + 高清写真. Installation hint: 墙面固定或立式安装. The output should respect the target aspect ratio and look production-ready. Composition requirement: realistic deployment scene using the same material design, keep the signboard readable, show surrounding factory context as supporting background only. Use a blue and white technology aesthetic, clean composition, sharp typography, professional manufacturing proposal quality.",
+        "scene_type": "横幅造型",
+        "asset_type": "banner",
+        "image_source": "placeholder",
+        "image_kind": "application_mockup",
+        "target_aspect_ratio": "8:3",
+        "size_original_text": "8*3m",
+        "output_width": 1365,
+        "output_height": 768,
+        "output_size": "1365x768",
+        "error_message": "qwen_image_api_request_failed"
+      }
+    }
+  ]
+}

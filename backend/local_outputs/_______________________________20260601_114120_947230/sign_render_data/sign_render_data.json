@@ -1,0 +1,28 @@
+{
+  "sign_type": "entrance_stand",
+  "design_variant": "industrial_totem",
+  "style": "minimal",
+  "title": "入 场 须 知",
+  "subtitle": "厂区入口",
+  "body_items": [
+    "车辆减速慢行",
+    "进入厂区请登记",
+    "请佩戴安全帽",
+    "严禁烟火",
+    "非工作人员禁止入内"
+  ],
+  "footer": "安全第一，谢谢配合",
+  "org_name": "某某公司",
+  "event_name": "工厂入场须知",
+  "color_scheme": {
+    "primary": "#006bb6",
+    "accent": "#ffffff",
+    "bg": "#f2f4f5",
+    "text": "#ffffff"
+  },
+  "decorations": [
+    "gradient_top_bar",
+    "numbered_circles",
+    "gold_line"
+  ]
+}

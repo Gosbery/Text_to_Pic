@@ -1,0 +1,26 @@
+[
+  {
+    "page_number": 2,
+    "page_code": "05",
+    "scene_type": "入场须知立牌",
+    "usage_context": "制造车间内的入场须知立牌展示场景",
+    "brand_style": "蓝白科技风",
+    "primary_text": "入场须知立牌",
+    "supporting_text": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型",
+    "size_hint": "按现场空间定制",
+    "material_hint": "铝型材框架 + 高清写真",
+    "installation_hint": "墙面固定或立式安装"
+  },
+  {
+    "page_number": 3,
+    "page_code": "07",
+    "scene_type": "横幅造型",
+    "usage_context": "制造车间内的横幅造型展示场景",
+    "brand_style": "蓝白科技风",
+    "primary_text": "横幅造型",
+    "supporting_text": "为益管科技设计一套车间目视化系统方案，重点展示入场须知立牌和横幅造型",
+    "size_hint": "按现场空间定制",
+    "material_hint": "铝型材框架 + 高清写真",
+    "installation_hint": "墙面固定或立式安装"
+  }
+]

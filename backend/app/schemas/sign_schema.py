@@ -36,6 +36,10 @@ class SignRenderData(BaseModel):
     sign_type: Literal["entrance_stand", "banner"] = Field(
         description="物料类型"
     )
+    design_variant: Literal["standard", "industrial_totem"] = Field(
+        default="standard",
+        description="立牌结构：standard 常规展架 / industrial_totem 工业异形导视牌",
+    )
     style: Literal["business", "tech", "festive", "minimal"] = Field(
         default="business",
         description="设计风格",
@@ -63,9 +67,10 @@ class SignResponse(BaseModel):
     """API 返回。"""
 
     success: bool = Field(default=True)
-    png_path: Optional[str] = Field(default=None, description="PNG 文件本地路径")
-    beautified_png_path: Optional[str] = Field(
-        default=None, description="美化后的 PNG 文件本地路径"
+    png_path: Optional[str] = Field(default=None, description="最终交付 PNG 文件本地路径")
+    beautify_status: Optional[Literal["applied", "degraded", "skipped"]] = Field(
+        default=None,
+        description="美化状态：applied / degraded / skipped",
     )
     html: Optional[str] = Field(default=None, description="渲染后的 HTML")
     render_data: Optional[SignRenderData] = Field(default=None)

@@ -1,0 +1,25 @@
+{
+  "sign_type": "banner",
+  "style": "festive",
+  "title": "盛大开业",
+  "subtitle": "开业庆典 诚邀莅临",
+  "body_items": [
+    "全场商品 8.8 折起",
+    "进店有礼 消费抽奖",
+    "限时特惠 先到先得",
+    "品鉴活动 精彩纷呈"
+  ],
+  "footer": "恭候您的光临，共享开业盛宴",
+  "org_name": "某某公司",
+  "event_name": "开业庆典",
+  "color_scheme": {
+    "primary": "#c62828",
+    "accent": "#fdd835",
+    "bg": "#fff8e1",
+    "text": "#4e342e"
+  },
+  "decorations": [
+    "gradient_top_bar",
+    "gold_line"
+  ]
+}

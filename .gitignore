@@ -1,7 +1,14 @@
 __pycache__/
 *.py[cod]
 uploads/
-backend/local_outputs/
+backend/local_outputs/**
+!backend/local_outputs/**/
+!backend/local_outputs/**/*.json
+!backend/local_outputs/**/*.html
+!backend/local_outputs/**/*.png
+!backend/local_outputs/**/*.jpg
+!backend/local_outputs/**/*.jpeg
+!backend/local_outputs/**/*.webp
 render-service/node_modules/
 **/node_modules/
 .superpowers/

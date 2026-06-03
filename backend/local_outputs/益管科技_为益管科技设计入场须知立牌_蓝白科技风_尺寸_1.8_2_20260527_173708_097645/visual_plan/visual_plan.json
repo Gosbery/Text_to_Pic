@@ -1,0 +1,20 @@
+[
+  {
+    "page_number": 2,
+    "page_code": "05",
+    "scene_type": "入场须知立牌",
+    "asset_type": "standee",
+    "usage_context": "企业内部空间中的入场须知立牌展示场景",
+    "brand_style": "蓝白科技风",
+    "primary_text": "入场须知立牌",
+    "supporting_text": "为益管科技设计入场须知立牌，蓝白科技风，尺寸 1.8*2.2m，突出安全规范与品牌感",
+    "size_hint": "1.8*2.2m",
+    "size_original_text": "1.8*2.2m",
+    "target_aspect_ratio": "9:11",
+    "target_width": 1.8,
+    "target_height": 2.2,
+    "ratio_source": "user_provided",
+    "material_hint": "铝型材框架 + 高清写真",
+    "installation_hint": "墙面固定或立式安装"
+  }
+]

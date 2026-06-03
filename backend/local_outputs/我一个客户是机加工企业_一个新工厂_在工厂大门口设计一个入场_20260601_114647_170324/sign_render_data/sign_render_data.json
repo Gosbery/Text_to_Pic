@@ -1,0 +1,27 @@
+{
+  "sign_type": "entrance_stand",
+  "design_variant": "industrial_totem",
+  "style": "minimal",
+  "title": "入场须知",
+  "subtitle": "新工厂 · 新起点",
+  "body_items": [
+    "车辆减速慢行",
+    "进入厂区请登记",
+    "请佩戴安全帽",
+    "严禁烟火",
+    "非工作人员禁止入内"
+  ],
+  "footer": "某精密机械有限公司",
+  "org_name": "某精密机械有限公司",
+  "event_name": "新工厂入场须知",
+  "color_scheme": {
+    "primary": "#006bb6",
+    "accent": "#ffffff",
+    "bg": "#f2f4f5",
+    "text": "#ffffff"
+  },
+  "decorations": [
+    "gradient_top_bar",
+    "gold_line"
+  ]
+}
